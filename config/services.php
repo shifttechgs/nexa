@@ -37,7 +37,9 @@ return [
 
     // Inbox that receives quote requests from the contact page
     'quotes' => [
-        'to' => env('QUOTE_REQUEST_TO', 'sales@nexaminingservices.com'),
+        'to' => env('QUOTE_REQUEST_TO', 'info@nexaminingservices.com'),
+        // Optional comma-separated copies, e.g. a tester's inbox. Empty on the live site.
+        'cc' => array_values(array_filter(array_map('trim', explode(',', (string) env('QUOTE_REQUEST_CC', ''))))),
     ],
 
     'whatsapp' => [

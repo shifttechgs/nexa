@@ -1,4 +1,4 @@
-@props(['title' => null, 'fullTitle' => null, 'description' => null, 'image' => 'photos/hero-quarry-1280.jpg', 'type' => 'website'])
+@props(['title' => null, 'fullTitle' => null, 'description' => null, 'image' => 'og-default.jpg', 'type' => 'website'])
 
 @php
     // Google shows about 60 characters of a title. Add the brand when it fits; a long
@@ -11,13 +11,16 @@
     };
     // Same idea for the snippet: about 155 characters, trimmed at a word.
     $pageDescription = \Illuminate\Support\Str::limit(
-        $description ?? 'Explosives, mining chemicals, equipment, fuel and training for mines in the DRC, Zambia, Zimbabwe and South Africa, supplied from Lubumbashi.',
+        $description ?? 'Explosives, mining chemicals, equipment, fuel and training for mines in the DRC, Zambia, Zimbabwe and South Africa.',
         155,
         preserveWords: true,
     );
     $canonical = url()->current();
     // Social cards use the JPG: every link-preview crawler (WhatsApp, LinkedIn) can read it.
     $shareImage = asset('images/'.$image);
+    // og-default.jpg is cut to 1200x630, the size link previews expect, so it is never cropped.
+    $isDefaultShareImage = $image === 'og-default.jpg';
+    $shareImageAlt = $isDefaultShareImage ? 'Nexa Mining: mining supply for the DRC and Southern Africa. Request a quote at nexaminingservices.com' : ($title ?? $pageTitle);
 @endphp
 
 <!DOCTYPE html>
@@ -39,11 +42,17 @@
         <meta property="og:description" content="{{ $pageDescription }}">
         <meta property="og:url" content="{{ $canonical }}">
         <meta property="og:image" content="{{ $shareImage }}">
+        @if ($isDefaultShareImage)
+            <meta property="og:image:width" content="1200">
+            <meta property="og:image:height" content="630">
+        @endif
+        <meta property="og:image:alt" content="{{ $shareImageAlt }}">
         <meta property="og:locale" content="en_GB">
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:title" content="{{ $title ?? $pageTitle }}">
         <meta name="twitter:description" content="{{ $pageDescription }}">
         <meta name="twitter:image" content="{{ $shareImage }}">
+        <meta name="twitter:image:alt" content="{{ $shareImageAlt }}">
 
         @include('partials.organization-schema')
 

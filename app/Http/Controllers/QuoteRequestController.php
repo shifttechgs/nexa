@@ -42,7 +42,9 @@ class QuoteRequestController extends Controller
         $data += ['company' => null, 'phone' => null, 'service_interest' => null, 'message' => null, 'items' => null];
 
         try {
-            Mail::to(config('services.quotes.to'))->send(new QuoteRequestReceived($data));
+            Mail::to(config('services.quotes.to'))
+                ->cc(config('services.quotes.cc'))
+                ->send(new QuoteRequestReceived($data));
         } catch (Throwable $e) {
             // Never tell the buyer it went through when it didn't: keep what they
             // typed and point them at the inbox directly.

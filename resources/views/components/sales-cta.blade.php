@@ -36,8 +36,8 @@
 
         <dl class="lg:col-span-4 lg:col-start-9 border-t divide-y text-sm {{ $c['rule'] }}">
             <div class="py-5">
-                <dt class="{{ $c['label'] }}">Email sales</dt>
-                <dd class="mt-1"><a href="mailto:sales@nexaminingservices.com" class="font-display text-lg hover:text-nexa-green transition-colors {{ $c['value'] }}">sales@nexaminingservices.com</a></dd>
+                <dt class="{{ $c['label'] }}">Email</dt>
+                <dd class="mt-1"><a href="mailto:info@nexaminingservices.com" class="font-display text-lg hover:text-nexa-green transition-colors {{ $c['value'] }}">info@nexaminingservices.com</a></dd>
             </div>
             <div class="py-5">
                 <dt class="{{ $c['label'] }}">WhatsApp</dt>

@@ -12,7 +12,7 @@ class QuoteRequestMailTest extends TestCase
     public function test_quote_request_is_emailed_to_sales_with_reply_to_the_buyer(): void
     {
         Mail::fake();
-        config(['services.quotes.to' => 'sales@example.test']);
+        config(['services.quotes.to' => 'sales@example.test', 'services.quotes.cc' => ['tester@example.test']]);
 
         $this->post('/quote-requests', [
             'name' => 'Test Buyer',
@@ -32,7 +32,7 @@ class QuoteRequestMailTest extends TestCase
             $mail->assertSeeInHtml('Surface Bulk Emulsion');
             $mail->assertSeeInHtml('EXP-001');
 
-            return $mail->hasTo('sales@example.test');
+            return $mail->hasTo('sales@example.test') && $mail->hasCc('tester@example.test');
         });
     }
 

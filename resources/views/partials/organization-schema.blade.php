@@ -5,7 +5,7 @@
         '@type' => 'LocalBusiness',
         'name' => "{$orgName} ({$city})",
         'parentOrganization' => ['@id' => url('/').'#organization'],
-        'email' => 'sales@nexaminingservices.com',
+        'email' => 'info@nexaminingservices.com',
         'address' => array_filter([
             '@type' => 'PostalAddress',
             'streetAddress' => $street,
@@ -24,7 +24,7 @@
         'url' => url('/'),
         'logo' => asset('images/nexa-logo.png'),
         'description' => 'Supplier of explosives, mining chemicals, equipment, spares, bulk fuel and training to mines in the DRC, Zambia, Zimbabwe and South Africa.',
-        'email' => 'sales@nexaminingservices.com',
+        'email' => 'info@nexaminingservices.com',
         'telephone' => config('services.whatsapp.number') ? '+'.config('services.whatsapp.number') : null,
         'address' => [
             '@type' => 'PostalAddress',

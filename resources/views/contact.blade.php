@@ -35,7 +35,7 @@
                     <dl class="mt-16 lg:mt-auto border-t border-white/10 divide-y divide-white/10 text-sm">
                         <div class="flex items-center justify-between gap-6 py-4">
                             <dt class="font-mono text-[11px] uppercase tracking-widest text-white/35 shrink-0">Email</dt>
-                            <dd class="text-right"><a href="mailto:sales@nexaminingservices.com" class="font-semibold text-white hover:text-nexa-green transition">sales@nexaminingservices.com</a></dd>
+                            <dd class="text-right"><a href="mailto:info@nexaminingservices.com" class="font-semibold text-white hover:text-nexa-green transition">info@nexaminingservices.com</a></dd>
                         </div>
                         <div class="flex items-center justify-between gap-6 py-4">
                             <dt class="font-mono text-[11px] uppercase tracking-widest text-white/35 shrink-0">WhatsApp</dt>
