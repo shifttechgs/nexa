@@ -34,7 +34,7 @@
                 <span class="font-semibold" x-text="$store.quote.count"></span>
                 <span x-text="$store.quote.count === 1 ? 'product in your quote' : 'products in your quote'"></span>
             </p>
-            <button type="button" @click="$store.quote.clear()" class="text-xs text-white/50 hover:text-white underline underline-offset-2 transition-colors">
+            <button type="button" @click="$store.quote.clear()" class="text-xs text-white/60 hover:text-white underline underline-offset-2 transition-colors">
                 Clear list
             </button>
         </div>

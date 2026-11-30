@@ -34,6 +34,8 @@
         <title>{{ $pageTitle }}</title>
 
         <link rel="canonical" href="{{ $canonical }}">
+        <link rel="ard" href="{{ url('/.well-known/ard.json') }}" type="application/json">
+        <link rel="alternate" href="{{ url('/llms.txt') }}" type="text/markdown" title="llms.txt">
 
         <!-- Social cards (WhatsApp, LinkedIn, Facebook, X) -->
         <meta property="og:site_name" content="{{ config('app.name') }}">
@@ -103,17 +105,17 @@
                                         <span class="font-display font-medium text-[15px] text-nexa-ink group-hover:text-nexa-green transition-colors">{{ $navService->title }}</span>
                                     </a>
                                 @endforeach
-                                <a href="{{ route('services.index') }}" class="block px-5 py-3.5 text-nexa-ink/60 hover:text-nexa-ink hover:bg-nexa-bone focus-visible:bg-nexa-bone focus-visible:text-nexa-ink focus-visible:outline-none transition-colors">All services</a>
+                                <a href="{{ route('services.index') }}" class="block px-5 py-3.5 text-nexa-ink/65 hover:text-nexa-ink hover:bg-nexa-bone focus-visible:bg-nexa-bone focus-visible:text-nexa-ink focus-visible:outline-none transition-colors">All services</a>
                             </x-nav-dropdown>
                             <a href="{{ route('products.index') }}" @class(['nav-link', 'nav-link--active' => request()->routeIs('products.*')])>Products</a>
                             <x-nav-dropdown label="Regions" :active="request()->routeIs('regions.*')">
                                 @foreach (\App\Models\Region::all() as $navRegion)
                                     <a href="{{ route('regions.show', $navRegion->slug) }}" class="group flex items-baseline justify-between gap-4 px-5 py-3.5 border-b border-nexa-line hover:bg-nexa-bone focus-visible:bg-nexa-bone focus-visible:outline-none transition-colors">
                                         <span class="font-display font-medium text-base text-nexa-ink group-hover:text-nexa-green transition-colors">{{ $navRegion->name }}</span>
-                                        <span class="text-xs text-nexa-ink/50">{{ $navRegion->presence }}{{ $navRegion->city ? ', '.$navRegion->city : '' }}</span>
+                                        <span class="text-xs text-nexa-ink/65">{{ $navRegion->presence }}{{ $navRegion->city ? ', '.$navRegion->city : '' }}</span>
                                     </a>
                                 @endforeach
-                                <a href="{{ route('home') }}#regions" class="block px-5 py-3.5 text-nexa-ink/60 hover:text-nexa-ink hover:bg-nexa-bone focus-visible:bg-nexa-bone focus-visible:text-nexa-ink focus-visible:outline-none transition-colors">See them on the map</a>
+                                <a href="{{ route('home') }}#regions" class="block px-5 py-3.5 text-nexa-ink/65 hover:text-nexa-ink hover:bg-nexa-bone focus-visible:bg-nexa-bone focus-visible:text-nexa-ink focus-visible:outline-none transition-colors">See them on the map</a>
                             </x-nav-dropdown>
                             <a href="{{ route('posts.index') }}" class="nav-link">Articles</a>
                             <a href="{{ route('contact') }}" @class(['nav-link', 'nav-link--active' => request()->routeIs('contact')])>Contact</a>
@@ -146,14 +148,14 @@
                         <div x-data="{ expanded: @js(request()->routeIs('services.*')) }">
                             <button type="button" @click="expanded = ! expanded" :aria-expanded="expanded.toString()" class="flex w-full items-center justify-between py-2.5 text-base font-medium text-nexa-ink/80 hover:text-nexa-ink">
                                 Services
-                                <svg viewBox="0 0 12 12" class="h-3 w-3 text-nexa-ink/45 transition-transform duration-200" :class="{ 'rotate-180': expanded }" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>
+                                <svg viewBox="0 0 12 12" class="h-3 w-3 text-nexa-ink/65 transition-transform duration-200" :class="{ 'rotate-180': expanded }" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>
                             </button>
                             <div x-show="expanded" x-collapse x-cloak>
                                 <div class="pl-4 border-l border-nexa-line ml-1 mb-2">
                                     @foreach (\App\Models\Service::all() as $navService)
                                         <a href="{{ route('services.index') }}#{{ $navService->slug }}" @click="open = false" class="block py-2 text-[15px] text-nexa-ink/65 hover:text-nexa-ink">{{ $navService->title }}</a>
                                     @endforeach
-                                    <a href="{{ route('services.index') }}" @click="open = false" class="block py-2 text-[15px] text-nexa-ink/45 hover:text-nexa-ink">All services</a>
+                                    <a href="{{ route('services.index') }}" @click="open = false" class="block py-2 text-[15px] text-nexa-ink/65 hover:text-nexa-ink">All services</a>
                                 </div>
                             </div>
                         </div>
@@ -161,14 +163,14 @@
                         <div x-data="{ expanded: @js(request()->routeIs('regions.*')) }">
                             <button type="button" @click="expanded = ! expanded" :aria-expanded="expanded.toString()" class="flex w-full items-center justify-between py-2.5 text-base font-medium text-nexa-ink/80 hover:text-nexa-ink">
                                 Regions
-                                <svg viewBox="0 0 12 12" class="h-3 w-3 text-nexa-ink/45 transition-transform duration-200" :class="{ 'rotate-180': expanded }" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>
+                                <svg viewBox="0 0 12 12" class="h-3 w-3 text-nexa-ink/65 transition-transform duration-200" :class="{ 'rotate-180': expanded }" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>
                             </button>
                             <div x-show="expanded" x-collapse x-cloak>
                                 <div class="pl-4 border-l border-nexa-line ml-1 mb-2">
                                     @foreach (\App\Models\Region::all() as $navRegion)
                                         <a href="{{ route('regions.show', $navRegion->slug) }}" @click="open = false" class="block py-2 text-[15px] text-nexa-ink/65 hover:text-nexa-ink">{{ $navRegion->name }}</a>
                                     @endforeach
-                                    <a href="{{ route('home') }}#regions" @click="open = false" class="block py-2 text-[15px] text-nexa-ink/45 hover:text-nexa-ink">See them on the map</a>
+                                    <a href="{{ route('home') }}#regions" @click="open = false" class="block py-2 text-[15px] text-nexa-ink/65 hover:text-nexa-ink">See them on the map</a>
                                 </div>
                             </div>
                         </div>

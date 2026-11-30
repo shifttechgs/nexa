@@ -24,7 +24,7 @@
                     Nexa supplies mining, industrial and technical consumables to mines in the DRC, Zambia,
                     Zimbabwe and South Africa, and supports them on site.
                 </p>
-                <p class="mt-4 text-sm text-white/40">Part of Nexa Holding Group.</p>
+                <p class="mt-4 text-sm text-white/60">Part of Nexa Holding Group.</p>
 
                 @if ($footerSocials)
                     <div class="mt-8 flex items-center gap-2">
@@ -59,7 +59,7 @@
                         <li>
                             <a href="{{ route('regions.show', $region->slug) }}" class="{{ $footerLink }}">{{ $region->name }}</a>
                             @if ($region->isHeadOffice())
-                                <span class="ml-1.5 text-xs text-nexa-green">HQ</span>
+                                <span class="ml-1.5 text-xs text-[#58c47a]">HQ</span>
                             @endif
                         </li>
                     @endforeach
@@ -70,15 +70,15 @@
                 <p class="{{ $footerHeading }}">Offices</p>
                 <div class="space-y-5 text-sm leading-relaxed">
                     <div>
-                        <p class="text-white/40">Lubumbashi, head office</p>
+                        <p class="text-white/60">Lubumbashi, head office</p>
                         <address class="mt-1 not-italic text-white/70">No. 32 Avenue Mwange, Golf Plateau, Commune Annexe, Haut-Katanga, DRC</address>
                     </div>
                     <div>
-                        <p class="text-white/40">Johannesburg</p>
+                        <p class="text-white/60">Johannesburg</p>
                         <address class="mt-1 not-italic text-white/70">16 Caithness Road, Blairgowrie, 2194, RSA</address>
                     </div>
                     <div>
-                        <p class="text-white/40">Harare</p>
+                        <p class="text-white/60">Harare</p>
                         <address class="mt-1 not-italic text-white/70">393 Diamond Drive, Adylinn, Westgate, Harare, Zimbabwe</address>
                     </div>
                 </div>
@@ -110,7 +110,7 @@
     <x-footer-wordmark text="NEXA" />
 
     <div class="border-t border-white/10">
-        <div class="site-container py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/40">
+        <div class="site-container py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
             <p class="text-center sm:text-left">&copy; {{ date('Y') }} Nexa Mining &amp; Engineering Services SARL. OHADA compliant.</p>
             <div class="flex items-center gap-6 shrink-0">
                 <a href="https://shifttechgs.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Designed by ShiftTech</a>

@@ -1,0 +1,32 @@
+{
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:nexaminingservices.com:catalogue:products",
+      "displayName": "Nexa Mining product catalogue",
+      "type": "application/json",
+      "url": "https://nexaminingservices.com/products.json",
+      "description": "Mining supplies from Nexa Mining and Engineering Services: explosives, mining chemicals, crushing equipment, safety gear, plant and conveyor spares, with SKU, category, specs and page URL for each. Prices are quoted on request.",
+      "capabilities": ["ProductLookup", "QuoteRequest"],
+      "tags": ["mining", "explosives", "mining-chemicals", "spares", "DRC", "Zambia", "Zimbabwe", "South Africa"],
+      "representativeQueries": [
+        "who supplies mining explosives in Lubumbashi",
+        "find cone crusher liners for a mine in the DRC",
+        "request a quote for flotation reagents in Zambia"
+      ]
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:nexaminingservices.com:site:sitemap",
+      "displayName": "Nexa Mining website pages",
+      "type": "application/xml",
+      "url": "https://nexaminingservices.com/sitemap.xml",
+      "description": "Every public page on nexaminingservices.com: services, products, regions, articles and the quote form.",
+      "tags": ["sitemap", "mining-supply"],
+      "representativeQueries": [
+        "mining supply company with offices in the DRC, Johannesburg and Harare",
+        "bulk fuel delivery to mines in southern Africa"
+      ]
+    }
+  ]
+}

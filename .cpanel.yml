@@ -12,4 +12,6 @@ deployment:
     - /bin/rsync -rlt --exclude=index.php public/ $WEB/
     # Install PHP packages if composer is on the server (skipped quietly otherwise).
     - if command -v composer >/dev/null 2>&1; then cd $APP && composer install --no-dev --optimize-autoloader --no-interaction; fi
-    - cd $APP && $PHP artisan config:clear && $PHP artisan view:clear && $PHP artisan route:clear
+    # Cache config, routes, views and events: Laravel then answers far faster. If caching
+    # fails for any reason, clear instead so the site keeps running on live settings.
+    - cd $APP && ($PHP artisan optimize || $PHP artisan optimize:clear)

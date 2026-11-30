@@ -359,13 +359,18 @@
     background-color: rgba(30, 122, 60, 0.1);
     color: #1e7a3c;
 }
+/* Over the dark page headers (header not yet solid) the brand green is too dark to read. */
+header.bg-transparent .nav-link--active {
+    background-color: rgba(88, 196, 122, 0.12);
+    color: #58c47a;
+}
 
 /* ---------------------------------------------------------------------------
    Word-by-word statement reveal (see initWordReveal in resources/js/app.js)
 --------------------------------------------------------------------------- */
 .wr-word {
     display: inline-block;
-    opacity: 0.2;
+    opacity: 0.52; /* dim words stay above 3:1 (WCAG large text) so the reveal never hides content */
     transition: opacity 0.3s ease;
 }
 .wr-word.is-lit {
@@ -945,4 +950,13 @@ a.manifest-row:hover .manifest-go { background: #C27A3E; border-color: #C27A3E; 
     .stage-fill.is-on { transition: none; }
     .stamp { opacity: 0.9; scale: 1; transition: none !important; }
     .manifest-preview { transition: opacity 0.2s ease; }
+}
+
+/* Long below-the-fold sections: the browser skips their style, layout and paint until
+   they come near the viewport (big saving on phones, mostly the inline Africa map).
+   "auto" in the intrinsic size remembers the real height once rendered, so the
+   scrollbar and anchor links settle. */
+.cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1100px;
 }

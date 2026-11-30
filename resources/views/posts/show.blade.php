@@ -28,15 +28,15 @@
     <!-- Header -->
     <section class="bg-nexa-navy">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-28">
-            <a href="{{ route('posts.index') }}" class="text-sm text-white/45 hover:text-white transition">&larr; All articles</a>
+            <a href="{{ route('posts.index') }}" class="text-sm text-white/60 hover:text-white transition">&larr; All articles</a>
 
-            <p class="mt-8 text-sm text-white/50">
+            <p class="mt-8 text-sm text-white/60">
                 @if ($post->category)
-                    <span class="font-medium text-nexa-green">{{ $post->category }}</span>
-                    <span class="mx-1.5 text-white/25">&middot;</span>
+                    <span class="font-medium text-[#58c47a]">{{ $post->category }}</span>
+                    <span class="mx-1.5 text-white/60">&middot;</span>
                 @endif
                 <time datetime="{{ $post->published_at->toDateString() }}">{{ $post->published_at->format('j F Y') }}</time>
-                <span class="mx-1.5 text-white/25">&middot;</span>
+                <span class="mx-1.5 text-white/60">&middot;</span>
                 {{ $post->readingMinutes() }} min read
             </p>
 

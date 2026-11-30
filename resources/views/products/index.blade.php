@@ -4,9 +4,9 @@
 >
     <section class="bg-nexa-navy">
         <div class="site-container pt-28 sm:pt-32 pb-14">
-            <nav aria-label="Breadcrumb" class="text-sm text-white/45">
+            <nav aria-label="Breadcrumb" class="text-sm text-white/60">
                 <a href="{{ route('home') }}" class="hover:text-white transition">Home</a>
-                <span class="mx-2 text-white/25">/</span>
+                <span class="mx-2 text-white/60">/</span>
                 <span class="text-white/75" aria-current="page">Products</span>
             </nav>
             <h1 class="mt-6 font-display font-medium text-4xl sm:text-5xl lg:text-6xl tracking-tightest text-white">Products.</h1>
@@ -64,9 +64,9 @@
                             @click="setCategory(@js($name))"
                             :aria-selected="(category === @js($name)).toString()"
                             class="relative shrink-0 whitespace-nowrap px-3 sm:px-4 py-4 text-sm transition-colors"
-                            :class="category === @js($name) ? 'text-nexa-ink font-medium' : 'text-nexa-ink/55 hover:text-nexa-ink'"
+                            :class="category === @js($name) ? 'text-nexa-ink font-medium' : 'text-nexa-ink/65 hover:text-nexa-ink'"
                         >
-                            {{ $name }} <span class="ml-1 opacity-50">{{ $count }}</span>
+                            {{ $name }} <span class="ml-1 tabular-nums">{{ $count }}</span>
                             <span
                                 class="absolute inset-x-3 sm:inset-x-4 bottom-0 h-0.5 bg-nexa-green transition-transform duration-300 origin-left"
                                 :class="category === @js($name) ? 'scale-x-100' : 'scale-x-0'"
@@ -83,14 +83,14 @@
 
                 <!-- Count + search -->
                 <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-5">
-                    <p class="text-sm text-nexa-ink/55" aria-live="polite">
+                    <p class="text-sm text-nexa-ink/65" aria-live="polite">
                         Showing <span x-text="Math.min(limit, matched.length)"></span> of <span x-text="matched.length"></span>
                         <span x-text="matched.length === 1 ? 'product' : 'products'"></span>
                     </p>
 
                     <label class="relative block sm:w-72 shrink-0">
                         <span class="sr-only">Search products</span>
-                        <svg viewBox="0 0 20 20" class="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-nexa-ink/40" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" class="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-nexa-ink/65" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                             <circle cx="9" cy="9" r="5.5"/><path stroke-linecap="round" d="m13.5 13.5 3 3"/>
                         </svg>
                         <input
@@ -103,6 +103,7 @@
                 </div>
 
                 <!-- Grid -->
+                <h2 class="sr-only">Products</h2>
                 <div class="mt-6 grid gap-4 lg:gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     @foreach ($products as $i => $product)
                         {{-- cloak cards the first paint won't show, so the grid doesn't jump when Alpine starts --}}
@@ -118,13 +119,13 @@
                 <!-- Empty state -->
                 <div x-show="matched.length === 0" x-cloak class="py-16 text-center">
                     <p class="font-display font-medium text-xl text-nexa-ink">No products match that search.</p>
-                    <p class="mt-2 text-nexa-ink/55">Try another term, or <a href="{{ route('contact') }}" class="underline underline-offset-4 hover:text-nexa-green">ask our sales team</a>. We stock more than we list.</p>
+                    <p class="mt-2 text-nexa-ink/65">Try another term, or <a href="{{ route('contact') }}" class="underline underline-offset-4 hover:text-nexa-green">ask our sales team</a>. We stock more than we list.</p>
                 </div>
 
                 <!-- Load more -->
                 <div x-show="matched.length > limit" x-cloak class="mt-12 flex justify-center">
                     <button type="button" @click="limit += step" class="border border-nexa-ink/25 px-6 py-3.5 text-sm font-semibold text-nexa-ink hover:border-nexa-ink hover:bg-nexa-ink/[0.04] transition">
-                        Load more <span class="ml-1 text-nexa-ink/45" x-text="'(' + (matched.length - limit) + ' more)'"></span>
+                        Load more <span class="ml-1 text-nexa-ink/65" x-text="'(' + (matched.length - limit) + ' more)'"></span>
                     </button>
                 </div>
             </div>

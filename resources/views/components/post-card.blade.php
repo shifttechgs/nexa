@@ -14,7 +14,7 @@
     </div>
 
     <div class="flex flex-1 flex-col p-6 sm:p-7">
-        <p class="text-[13px] text-nexa-ink/50">
+        <p class="text-[13px] text-nexa-ink/65">
             @if ($post->category)
                 <span class="font-medium text-nexa-green">{{ $post->category }}</span>
                 <span class="mx-1.5 text-nexa-ink/25">&middot;</span>
@@ -29,7 +29,7 @@
                 {{ $post->title }}
             </a>
         </h3>
-        <p class="mt-3 text-sm text-nexa-ink/60 leading-relaxed line-clamp-3">{{ $post->excerpt }}</p>
+        <p class="mt-3 text-sm text-nexa-ink/65 leading-relaxed line-clamp-3">{{ $post->excerpt }}</p>
 
         <span class="mt-auto pt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-nexa-ink">
             Read article
