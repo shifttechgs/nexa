@@ -9,7 +9,7 @@
     $footerLink = 'hover:text-white transition-colors';
 @endphp
 
-<footer class="bg-nexa-navy text-white/60">
+<footer class="cv-auto [contain-intrinsic-size:auto_900px] bg-nexa-navy text-white/60">
     <div class="h-1 bg-nexa-green"></div>
 
     <!-- Main grid -->

@@ -6,7 +6,7 @@
     <section id="contact" class="relative pt-28 sm:pt-32 pb-24 bg-nexa-navy overflow-hidden">
         <img
             src="{{ asset('images/photos/hero-quarry-1920.webp') }}"
-            srcset="{{ asset('images/photos/hero-quarry-1280.webp') }} 1280w, {{ asset('images/photos/hero-quarry-1920.webp') }} 1920w, {{ asset('images/photos/hero-quarry-2560.webp') }} 2560w, {{ asset('images/photos/hero-quarry-3200.webp') }} 3200w"
+            srcset="{{ asset('images/photos/hero-quarry-640.webp') }} 640w, {{ asset('images/photos/hero-quarry-960.webp') }} 960w, {{ asset('images/photos/hero-quarry-1280.webp') }} 1280w, {{ asset('images/photos/hero-quarry-1920.webp') }} 1920w, {{ asset('images/photos/hero-quarry-2560.webp') }} 2560w, {{ asset('images/photos/hero-quarry-3200.webp') }} 3200w"
             width="1920" height="1281"
             sizes="100vw"
             alt=""
