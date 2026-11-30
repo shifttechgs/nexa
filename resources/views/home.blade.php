@@ -21,7 +21,7 @@
 
 <x-marketing-layout
     full-title="Mining Supply in the DRC and Southern Africa | Nexa Mining"
-    :description="'Explosives, mining chemicals, equipment, fuel and training for mines in the DRC, Zambia, Zimbabwe and South Africa, supplied from Lubumbashi.'"
+    :description="'Explosives, mining chemicals, equipment, fuel and training for mines in the DRC, Zambia, Zimbabwe and South Africa.'"
 >
     <x-slot:head>
         <script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
