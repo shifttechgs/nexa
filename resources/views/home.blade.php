@@ -35,12 +35,12 @@
                 <source
                     type="image/webp"
                     sizes="108vw"
-                    srcset="{{ asset('images/photos/hero-quarry-1280.webp') }} 1280w, {{ asset('images/photos/hero-quarry-1920.webp') }} 1920w, {{ asset('images/photos/hero-quarry-2560.webp') }} 2560w, {{ asset('images/photos/hero-quarry-3200.webp') }} 3200w"
+                    srcset="{{ asset('images/photos/hero-quarry-640.webp') }} 640w, {{ asset('images/photos/hero-quarry-960.webp') }} 960w, {{ asset('images/photos/hero-quarry-1280.webp') }} 1280w, {{ asset('images/photos/hero-quarry-1920.webp') }} 1920w, {{ asset('images/photos/hero-quarry-2560.webp') }} 2560w, {{ asset('images/photos/hero-quarry-3200.webp') }} 3200w"
                 >
                 <img
                     src="{{ asset('images/photos/hero-quarry.jpg') }}"
                     sizes="108vw"
-                    srcset="{{ asset('images/photos/hero-quarry-1280.jpg') }} 1280w, {{ asset('images/photos/hero-quarry-1920.jpg') }} 1920w, {{ asset('images/photos/hero-quarry-2560.jpg') }} 2560w, {{ asset('images/photos/hero-quarry-3200.jpg') }} 3200w"
+                    srcset="{{ asset('images/photos/hero-quarry-640.jpg') }} 640w, {{ asset('images/photos/hero-quarry-960.jpg') }} 960w, {{ asset('images/photos/hero-quarry-1280.jpg') }} 1280w, {{ asset('images/photos/hero-quarry-1920.jpg') }} 1920w, {{ asset('images/photos/hero-quarry-2560.jpg') }} 2560w, {{ asset('images/photos/hero-quarry-3200.jpg') }} 3200w"
                     width="1920" height="1281"
                     alt="Mobile crushing plant working under dust in an open quarry"
                     class="hero-kenburns absolute inset-0 h-full w-full object-cover object-[50%_60%] md:object-[49%_56%]"
