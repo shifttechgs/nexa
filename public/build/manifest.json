@@ -1,0 +1,64 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-LTjkjwD0.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "assets": [
+      "assets/satoshi-400-CPM9dct4.woff2",
+      "assets/satoshi-500-ByP-Zb-9.woff2",
+      "assets/satoshi-700-Bd5kKQ_U.woff2",
+      "assets/satoshi-900-DjnQuuRz.woff2",
+      "assets/switzer-400-BxEtgLLb.woff2",
+      "assets/switzer-500-A29GCmfN.woff2",
+      "assets/switzer-600-DSnGZNn0.woff2",
+      "assets/geist-mono-latin-XN7g48iV.woff2",
+      "assets/geist-mono-latin-ext-Bwz-egvJ.woff2"
+    ]
+  },
+  "resources/fonts/geist-mono-latin-ext.woff2": {
+    "file": "assets/geist-mono-latin-ext-Bwz-egvJ.woff2",
+    "src": "resources/fonts/geist-mono-latin-ext.woff2"
+  },
+  "resources/fonts/geist-mono-latin.woff2": {
+    "file": "assets/geist-mono-latin-XN7g48iV.woff2",
+    "src": "resources/fonts/geist-mono-latin.woff2"
+  },
+  "resources/fonts/satoshi-400.woff2": {
+    "file": "assets/satoshi-400-CPM9dct4.woff2",
+    "src": "resources/fonts/satoshi-400.woff2"
+  },
+  "resources/fonts/satoshi-500.woff2": {
+    "file": "assets/satoshi-500-ByP-Zb-9.woff2",
+    "src": "resources/fonts/satoshi-500.woff2"
+  },
+  "resources/fonts/satoshi-700.woff2": {
+    "file": "assets/satoshi-700-Bd5kKQ_U.woff2",
+    "src": "resources/fonts/satoshi-700.woff2"
+  },
+  "resources/fonts/satoshi-900.woff2": {
+    "file": "assets/satoshi-900-DjnQuuRz.woff2",
+    "src": "resources/fonts/satoshi-900.woff2"
+  },
+  "resources/fonts/switzer-400.woff2": {
+    "file": "assets/switzer-400-BxEtgLLb.woff2",
+    "src": "resources/fonts/switzer-400.woff2"
+  },
+  "resources/fonts/switzer-500.woff2": {
+    "file": "assets/switzer-500-A29GCmfN.woff2",
+    "src": "resources/fonts/switzer-500.woff2"
+  },
+  "resources/fonts/switzer-600.woff2": {
+    "file": "assets/switzer-600-DSnGZNn0.woff2",
+    "src": "resources/fonts/switzer-600.woff2"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-CgsRQ2dw.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
