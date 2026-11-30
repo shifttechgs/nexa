@@ -1,0 +1,15 @@
+---
+# cPanel Git Version Control runs these on "Deploy HEAD Commit".
+# The app lives in ~/nexa (outside the web root); only public/ is copied into ~/public_html.
+deployment:
+  tasks:
+    - export APP=/home/nexamim0v0b5/nexa
+    - export WEB=/home/nexamim0v0b5/public_html
+    - export PHP=/usr/local/bin/php
+    # App code. The server's own .env, storage, vendor and public stay untouched.
+    - /bin/rsync -rlt --exclude=.git --exclude=.github --exclude=.env --exclude=storage --exclude=vendor --exclude=node_modules --exclude=public --exclude=tests --exclude='*.pdf' ./ $APP/
+    # Web root. index.php there points at ../nexa, so it is never overwritten.
+    - /bin/rsync -rlt --exclude=index.php public/ $WEB/
+    # Install PHP packages if composer is on the server (skipped quietly otherwise).
+    - if command -v composer >/dev/null 2>&1; then cd $APP && composer install --no-dev --optimize-autoloader --no-interaction; fi
+    - cd $APP && $PHP artisan config:clear && $PHP artisan view:clear && $PHP artisan route:clear
