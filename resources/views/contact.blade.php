@@ -21,9 +21,9 @@
 
                 <div class="flex flex-col" data-reveal x-data="{ shown: false }" x-intersect.once="shown = true" :class="{ 'is-revealed': shown }">
                     <div>
-                        <nav aria-label="Breadcrumb" class="text-sm text-white/45">
+                        <nav aria-label="Breadcrumb" class="text-sm text-white/60">
                             <a href="{{ route('home') }}" class="hover:text-white transition">Home</a>
-                            <span class="mx-2 text-white/25">/</span>
+                            <span class="mx-2 text-white/60">/</span>
                             <span class="text-white/75" aria-current="page">Contact</span>
                         </nav>
                         <h1 class="mt-6 font-display font-medium text-4xl sm:text-5xl lg:text-6xl tracking-tightest text-white max-w-md">Get a quote.</h1>
@@ -34,23 +34,23 @@
 
                     <dl class="mt-16 lg:mt-auto border-t border-white/10 divide-y divide-white/10 text-sm">
                         <div class="flex items-center justify-between gap-6 py-4">
-                            <dt class="font-mono text-[11px] uppercase tracking-widest text-white/35 shrink-0">Email</dt>
+                            <dt class="font-mono text-[11px] uppercase tracking-widest text-white/60 shrink-0">Email</dt>
                             <dd class="text-right"><a href="mailto:info@nexaminingservices.com" class="font-semibold text-white hover:text-nexa-green transition">info@nexaminingservices.com</a></dd>
                         </div>
                         <div class="flex items-center justify-between gap-6 py-4">
-                            <dt class="font-mono text-[11px] uppercase tracking-widest text-white/35 shrink-0">WhatsApp</dt>
+                            <dt class="font-mono text-[11px] uppercase tracking-widest text-white/60 shrink-0">WhatsApp</dt>
                             <dd class="text-right"><a href="https://wa.me/27837915713" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:text-nexa-green transition">+27 83 791 5713</a></dd>
                         </div>
                         <div class="flex items-center justify-between gap-6 py-4">
-                            <dt class="font-mono text-[11px] uppercase tracking-widest text-white/35 shrink-0">Head Office</dt>
+                            <dt class="font-mono text-[11px] uppercase tracking-widest text-white/60 shrink-0">Head Office</dt>
                             <dd class="font-semibold text-white text-right">No. 32 Avenue Mwange, Golf Plateau, Commune Annexe, Lubumbashi, DRC</dd>
                         </div>
                         <div class="flex items-center justify-between gap-6 py-4">
-                            <dt class="font-mono text-[11px] uppercase tracking-widest text-white/35 shrink-0">South Africa Office</dt>
+                            <dt class="font-mono text-[11px] uppercase tracking-widest text-white/60 shrink-0">South Africa Office</dt>
                             <dd class="font-semibold text-white text-right">16 Caithness Road, Blairgowrie, 2194, RSA</dd>
                         </div>
                         <div class="flex items-center justify-between gap-6 py-4">
-                            <dt class="font-mono text-[11px] uppercase tracking-widest text-white/35 shrink-0">Zimbabwe Office</dt>
+                            <dt class="font-mono text-[11px] uppercase tracking-widest text-white/60 shrink-0">Zimbabwe Office</dt>
                             <dd class="font-semibold text-white text-right">393 Diamond Drive, Adylinn, Westgate, Harare, Zimbabwe</dd>
                         </div>
                     </dl>
@@ -82,28 +82,28 @@
                         </div>
 
                         <div class="sm:col-span-1">
-                            <label for="name" class="block font-mono text-[11px] uppercase tracking-widest text-nexa-ink/50 mb-2">Full name</label>
+                            <label for="name" class="block font-mono text-[11px] uppercase tracking-widest text-nexa-ink/65 mb-2">Full name</label>
                             <input id="name" name="name" type="text" value="{{ old('name') }}" required placeholder="John Doe"
                                 class="{{ $field }}">
                             @error('name') <p class="mt-1.5 text-xs text-nexa-red">{{ $message }}</p> @enderror
                         </div>
 
                         <div class="sm:col-span-1">
-                            <label for="company" class="block font-mono text-[11px] uppercase tracking-widest text-nexa-ink/50 mb-2">Company</label>
+                            <label for="company" class="block font-mono text-[11px] uppercase tracking-widest text-nexa-ink/65 mb-2">Company</label>
                             <input id="company" name="company" type="text" value="{{ old('company') }}" placeholder="Company name"
                                 class="{{ $field }}">
                             @error('company') <p class="mt-1.5 text-xs text-nexa-red">{{ $message }}</p> @enderror
                         </div>
 
                         <div class="sm:col-span-1">
-                            <label for="email" class="block font-mono text-[11px] uppercase tracking-widest text-nexa-ink/50 mb-2">Email</label>
+                            <label for="email" class="block font-mono text-[11px] uppercase tracking-widest text-nexa-ink/65 mb-2">Email</label>
                             <input id="email" name="email" type="email" value="{{ old('email') }}" required placeholder="name@company.com"
                                 class="{{ $field }}">
                             @error('email') <p class="mt-1.5 text-xs text-nexa-red">{{ $message }}</p> @enderror
                         </div>
 
                         <div class="sm:col-span-1">
-                            <label for="phone" class="block font-mono text-[11px] uppercase tracking-widest text-nexa-ink/50 mb-2">Phone</label>
+                            <label for="phone" class="block font-mono text-[11px] uppercase tracking-widest text-nexa-ink/65 mb-2">Phone</label>
                             <input id="phone" name="phone" type="text" value="{{ old('phone') }}" placeholder="+27 00 000 0000"
                                 class="{{ $field }}">
                             @error('phone') <p class="mt-1.5 text-xs text-nexa-red">{{ $message }}</p> @enderror
@@ -139,7 +139,7 @@
                             }"
                             @click.outside="open = false"
                         >
-                            <span id="service_interest_label" class="block font-mono text-[11px] uppercase tracking-widest text-nexa-ink/50 mb-2">Service of interest</span>
+                            <span id="service_interest_label" class="block font-mono text-[11px] uppercase tracking-widest text-nexa-ink/65 mb-2">Service of interest</span>
                             <input type="hidden" name="service_interest" :value="value" value="{{ $chosenService }}">
                             <button
                                 type="button"
@@ -153,8 +153,8 @@
                                 class="flex w-full items-center justify-between gap-4 border-b py-2 text-left transition-colors focus:outline-none"
                                 :class="open ? 'border-nexa-green' : 'border-nexa-ink/20 focus:border-nexa-green'"
                             >
-                                <span id="service_interest_value" :class="value ? 'text-nexa-ink' : 'text-nexa-ink/30'" x-text="value || 'Select a service…'">{{ $chosenService ?: 'Select a service…' }}</span>
-                                <svg viewBox="0 0 12 12" class="h-3 w-3 shrink-0 text-nexa-ink/45 transition-transform duration-200" :class="{ 'rotate-180': open }" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>
+                                <span id="service_interest_value" :class="value ? 'text-nexa-ink' : 'text-nexa-ink/65'" x-text="value || 'Select a service…'">{{ $chosenService ?: 'Select a service…' }}</span>
+                                <svg viewBox="0 0 12 12" class="h-3 w-3 shrink-0 text-nexa-ink/65 transition-transform duration-200" :class="{ 'rotate-180': open }" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>
                             </button>
                             <ul
                                 x-ref="list"
@@ -195,15 +195,15 @@
 
                         {{-- Quote list: products added from the catalogue, submitted as items[] --}}
                         <div class="sm:col-span-2" x-data x-show="$store.quote.count > 0" x-cloak>
-                            <p class="block font-mono text-[11px] uppercase tracking-widest text-nexa-ink/50 mb-3">Products in your quote</p>
+                            <p class="block font-mono text-[11px] uppercase tracking-widest text-nexa-ink/65 mb-3">Products in your quote</p>
                             <ul class="border-t border-nexa-ink/10">
                                 <template x-for="(item, index) in $store.quote.items" :key="item.sku">
                                     <li class="flex items-center gap-4 border-b border-nexa-ink/10 py-3">
                                         <div class="min-w-0 flex-1">
                                             <p class="font-medium text-nexa-ink truncate" x-text="item.name"></p>
-                                            <p class="text-xs text-nexa-ink/45" x-text="item.sku"></p>
+                                            <p class="text-xs text-nexa-ink/65" x-text="item.sku"></p>
                                         </div>
-                                        <label class="flex items-center gap-2 text-xs text-nexa-ink/50">
+                                        <label class="flex items-center gap-2 text-xs text-nexa-ink/65">
                                             Qty
                                             <input
                                                 type="number" min="1" inputmode="numeric"
@@ -212,18 +212,18 @@
                                                 @change="$store.quote.setQty(item.sku, $event.target.value)"
                                             >
                                         </label>
-                                        <button type="button" @click="$store.quote.remove(item.sku)" class="text-xs text-nexa-ink/45 hover:text-nexa-red transition" :aria-label="'Remove ' + item.name">Remove</button>
+                                        <button type="button" @click="$store.quote.remove(item.sku)" class="text-xs text-nexa-ink/65 hover:text-nexa-red transition" :aria-label="'Remove ' + item.name">Remove</button>
                                         <input type="hidden" :name="'items[' + index + '][sku]'" :value="item.sku">
                                         <input type="hidden" :name="'items[' + index + '][name]'" :value="item.name">
                                         <input type="hidden" :name="'items[' + index + '][qty]'" :value="item.qty">
                                     </li>
                                 </template>
                             </ul>
-                            <a href="{{ route('products.index') }}" class="mt-3 inline-block text-xs font-semibold text-nexa-ink/60 hover:text-nexa-ink transition">+ Add more products</a>
+                            <a href="{{ route('products.index') }}" class="mt-3 inline-block text-xs font-semibold text-nexa-ink/65 hover:text-nexa-ink transition">+ Add more products</a>
                         </div>
 
                         <div class="sm:col-span-2">
-                            <label for="message" class="block font-mono text-[11px] uppercase tracking-widest text-nexa-ink/50 mb-2">Message</label>
+                            <label for="message" class="block font-mono text-[11px] uppercase tracking-widest text-nexa-ink/65 mb-2">Message</label>
                             <textarea id="message" name="message" rows="3" x-data :required="$store.quote.count === 0" placeholder="Tell us about your project"
                                 class="{{ $field }} resize-none">{{ old('message') }}</textarea>
                             @error('message') <p class="mt-1.5 text-xs text-nexa-red">{{ $message }}</p> @enderror

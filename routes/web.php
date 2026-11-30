@@ -15,6 +15,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/services', [ServiceController::class, 'index'])->name('services.index');
 
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/products.json', [ProductController::class, 'json'])->name('products.json');
 Route::get('/products/{product}', [ProductController::class, 'show'])->name('products.show');
 
 Route::get('/regions/{region}', [RegionController::class, 'show'])->name('regions.show');

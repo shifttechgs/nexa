@@ -4,9 +4,9 @@
 >
     <section class="bg-nexa-navy">
         <div class="site-container pt-28 sm:pt-32 pb-14">
-            <nav aria-label="Breadcrumb" class="text-sm text-white/45">
+            <nav aria-label="Breadcrumb" class="text-sm text-white/60">
                 <a href="{{ route('home') }}" class="hover:text-white transition">Home</a>
-                <span class="mx-2 text-white/25">/</span>
+                <span class="mx-2 text-white/60">/</span>
                 <span class="text-white/75" aria-current="page">Services</span>
             </nav>
             <h1 class="mt-6 font-display font-medium text-4xl sm:text-5xl lg:text-6xl tracking-tightest text-white rise-in" style="--i: 0">Services.</h1>
@@ -50,7 +50,7 @@
                         href="#{{ $service->slug }}"
                         @click="setActive(@js($service->slug))"
                         class="relative shrink-0 whitespace-nowrap px-3 sm:px-4 py-4 text-sm transition-colors"
-                        :class="active === @js($service->slug) ? 'text-nexa-ink font-medium' : 'text-nexa-ink/55 hover:text-nexa-ink'"
+                        :class="active === @js($service->slug) ? 'text-nexa-ink font-medium' : 'text-nexa-ink/65 hover:text-nexa-ink'"
                         :aria-current="active === @js($service->slug) ? 'true' : null"
                     >
                         {{ $service->title }}

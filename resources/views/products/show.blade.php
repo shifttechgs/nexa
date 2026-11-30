@@ -43,11 +43,11 @@
 
     <section class="bg-nexa-navy">
         <div class="site-container pt-28 sm:pt-32 pb-14">
-            <nav aria-label="Breadcrumb" class="text-sm text-white/45">
+            <nav aria-label="Breadcrumb" class="text-sm text-white/60">
                 <a href="{{ route('home') }}" class="hover:text-white transition">Home</a>
-                <span class="mx-2 text-white/25">/</span>
+                <span class="mx-2 text-white/60">/</span>
                 <a href="{{ route('products.index') }}" class="hover:text-white transition">Products</a>
-                <span class="mx-2 text-white/25">/</span>
+                <span class="mx-2 text-white/60">/</span>
                 <a href="{{ route('products.index', ['category' => $product->category]) }}" class="hover:text-white transition">{{ $product->category }}</a>
             </nav>
         </div>
@@ -69,12 +69,12 @@
 
                     <dl class="mt-8 text-sm border-b border-nexa-line">
                         <div class="flex justify-between gap-6 border-t border-nexa-line py-3">
-                            <dt class="text-nexa-ink/50">Product code</dt>
+                            <dt class="text-nexa-ink/65">Product code</dt>
                             <dd class="text-nexa-ink">{{ $product->sku }}</dd>
                         </div>
                         @foreach ($product->specs as $label => $value)
                             <div class="flex justify-between gap-6 border-t border-nexa-line py-3">
-                                <dt class="text-nexa-ink/50">{{ $label }}</dt>
+                                <dt class="text-nexa-ink/65">{{ $label }}</dt>
                                 <dd class="text-right text-nexa-ink">{{ $value }}</dd>
                             </div>
                         @endforeach

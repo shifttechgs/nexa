@@ -10,8 +10,8 @@
 @php
     $dark = $tone !== 'light';
     $c = $dark
-        ? ['bg' => 'bg-nexa-navy', 'heading' => 'text-white', 'copy' => 'text-white/65', 'link' => 'text-white/80 hover:text-white border-white/30 hover:border-white', 'rule' => 'border-white/15 divide-white/15', 'label' => 'text-white/45', 'value' => 'text-white', 'muted' => 'text-white/80', 'button' => 'primary-on-dark']
-        : ['bg' => $lightBg, 'heading' => 'text-nexa-ink', 'copy' => 'text-nexa-ink/65', 'link' => 'text-nexa-ink/80 hover:text-nexa-ink border-nexa-ink/30 hover:border-nexa-ink', 'rule' => 'border-nexa-line divide-nexa-line', 'label' => 'text-nexa-ink/50', 'value' => 'text-nexa-ink', 'muted' => 'text-nexa-ink/75', 'button' => 'navy'];
+        ? ['bg' => 'bg-nexa-navy', 'heading' => 'text-white', 'copy' => 'text-white/65', 'link' => 'text-white/80 hover:text-white border-white/30 hover:border-white', 'rule' => 'border-white/15 divide-white/15', 'label' => 'text-white/60', 'value' => 'text-white', 'muted' => 'text-white/80', 'button' => 'primary-on-dark']
+        : ['bg' => $lightBg, 'heading' => 'text-nexa-ink', 'copy' => 'text-nexa-ink/65', 'link' => 'text-nexa-ink/80 hover:text-nexa-ink border-nexa-ink/30 hover:border-nexa-ink', 'rule' => 'border-nexa-line divide-nexa-line', 'label' => 'text-nexa-ink/65', 'value' => 'text-nexa-ink', 'muted' => 'text-nexa-ink/75', 'button' => 'navy'];
 @endphp
 
 {{-- Sales band: statement + actions on the left, direct routes to the sales team on the right.

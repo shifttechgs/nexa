@@ -82,7 +82,7 @@
 
                 <!-- Footnote row: credentials as quiet labels + scroll cue -->
                 <div class="mt-5 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-widest text-white/55 rise-in" style="--i: 5">
-                    <p>OHADA compliant <span class="mx-2 text-white/25">/</span> Part of Nexa Holding Group</p>
+                    <p>OHADA compliant <span class="mx-2 text-white/60">/</span> Part of Nexa Holding Group</p>
                     <a href="#commitment" class="group hidden sm:inline-flex items-center gap-3 shrink-0 hover:text-white transition-colors">
                         Scroll
                         <span class="scroll-cue-line relative block h-10 w-px overflow-hidden bg-white/20" aria-hidden="true"></span>
@@ -114,7 +114,7 @@
                         <span class="absolute left-0 top-0 bottom-0 w-px bg-nexa-ink/15"></span>
                         <span class="absolute left-0 top-0 h-6 w-px bg-nexa-green"></span>
                         <p class="font-display font-medium text-nexa-ink text-lg lg:text-xl leading-tight">{{ $title }}</p>
-                        <p class="mt-3 text-[13px] text-nexa-ink/55 leading-relaxed">{{ $body }}</p>
+                        <p class="mt-3 text-[13px] text-nexa-ink/65 leading-relaxed">{{ $body }}</p>
                     </div>
                 @endforeach
             </div>
@@ -122,7 +122,7 @@
     </section>
 
     <!-- Clients -->
-    <section class="bg-nexa-bone">
+    <section class="cv-auto bg-nexa-bone">
         <div class="site-container py-24 sm:py-28">
             <!-- Header: title on the shared left edge, context copy closes the right -->
             <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 lg:items-end" data-reveal x-data="{ shown: false }" x-intersect.once="shown = true" :class="{ 'is-revealed': shown }">
@@ -130,7 +130,7 @@
                     <x-section-label text="Clients" />
                     <h2 class="section-title mt-6 text-nexa-ink">Who we supply.</h2>
                 </div>
-                <p class="lg:col-span-4 lg:col-start-9 max-w-md text-nexa-ink/60 leading-relaxed">
+                <p class="lg:col-span-4 lg:col-start-9 max-w-md text-nexa-ink/65 leading-relaxed">
                     Some of the mines and plants we supply in the DRC, Zambia, Zimbabwe and South Africa.
                 </p>
             </div>
@@ -146,7 +146,7 @@
                 ] as $i => [$client, $country])
                     <div class="group flex flex-col justify-end min-h-[128px] sm:min-h-[148px] p-4 sm:p-5 bg-nexa-paper" style="--i: {{ $i % 5 }}">
                         <p class="font-display font-medium text-base lg:text-lg leading-tight tracking-tight text-nexa-ink/70 group-hover:text-nexa-ink transition-colors duration-300">{{ $client }}</p>
-                        <p class="mt-1.5 text-[13px] text-nexa-ink/45">{{ $country }}</p>
+                        <p class="mt-1.5 text-[13px] text-nexa-ink/65">{{ $country }}</p>
                     </div>
                 @endforeach
             </div>
@@ -157,7 +157,7 @@
     @php
         $services = \App\Models\Service::all();
     @endphp
-    <section id="services" class="pt-24 pb-24 lg:pb-0">
+    <section id="services" class="cv-auto pt-24 pb-24 lg:pb-0">
         <div class="site-container">
             <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8 pb-12 border-b border-nexa-line" data-reveal x-data="{ shown: false }" x-intersect.once="shown = true" :class="{ 'is-revealed': shown }">
                 <div>
@@ -179,16 +179,16 @@
                         class="svc-row group grid grid-cols-1 lg:grid-cols-[2rem_minmax(0,5fr)_minmax(0,7fr)_2.5rem] gap-6 lg:gap-10 py-10 lg:py-14 border-t border-nexa-line first:border-t-0 bg-nexa-paper"
                         style="--i: {{ $i }}"
                     >
-                        <span class="font-label text-xs text-nexa-ink/45 lg:pt-4">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                        <span class="font-label text-xs text-nexa-ink/65 lg:pt-4">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
                         <div class="svc-media aspect-[4/3] overflow-hidden bg-nexa-navy">
-                            <img src="{{ $service->imageUrl() }}" {!! \App\Support\Media::dimensions($service->imagePath()) !!} alt="{{ $service->alt }}" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105" loading="lazy">
+                            <img src="{{ $service->imageUrl() }}" {!! \App\Support\Media::dimensions($service->imagePath()) !!} {!! \App\Support\Media::srcset($service->imagePath(), '(min-width: 1024px) 34vw, 100vw') !!} alt="{{ $service->alt }}" class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105" loading="lazy">
                         </div>
                         {{-- Title on one line across the wide column (it's what shows when rows stack), scope beneath --}}
                         <div class="flex flex-col">
                             <h3 class="font-display font-medium text-3xl xl:text-[2.5rem] leading-[1.1] tracking-[-0.02em] text-nexa-ink">{{ $service->title }}</h3>
                             {{-- Hairline, small label, plain lines: the way Q-Industrial sets its industry details --}}
                             <div class="mt-8 lg:mt-auto border-t border-nexa-line pt-4">
-                                <p class="font-label text-xs uppercase tracking-widest text-nexa-ink/45">Includes</p>
+                                <p class="font-label text-xs uppercase tracking-widest text-nexa-ink/65">Includes</p>
                                 <ul class="mt-4 grid gap-x-10 gap-y-2.5 sm:grid-cols-2 text-base lg:text-lg font-medium text-nexa-ink/85 leading-snug">
                                     @foreach (array_slice($service->includes, 0, 4) as $item)
                                         <li>{{ $item }}</li>
@@ -260,11 +260,12 @@
                         {{-- Quote card: every review shares one grid cell so the height holds when switching --}}
                         <div class="grid flex-1 bg-nexa-bone min-h-[22rem] xl:min-h-[30.875rem]">
                             @foreach ($testimonials as $i => $testimonial)
-                                <figure
+                                <div
                                     class="review-slide [grid-area:1/1] flex flex-col justify-between p-7 xl:p-10"
                                     :class="{ 'is-active': active === {{ $i }} }"
                                     role="tabpanel"
                                 >
+                                    <figure class="contents">
                                     <div>
                                         <p class="font-label text-xs uppercase tracking-[0.05em] text-nexa-green">{{ $testimonial->company ?? 'Client review' }}</p>
                                         <blockquote class="mt-6 text-base xl:text-lg leading-relaxed text-nexa-ink/85">&ldquo;{{ $testimonial->quote }}&rdquo;</blockquote>
@@ -273,10 +274,11 @@
                                         {{-- The theme leads until a reviewer's name is supplied --}}
                                         <p class="font-display font-medium text-2xl leading-tight tracking-[-0.02em] text-nexa-ink">{{ $testimonial->name ?? $testimonial->topic }}</p>
                                         @if ($testimonial->name || $testimonial->title)
-                                            <p class="mt-1 text-sm text-nexa-ink/55">{{ $testimonial->name ? collect([$testimonial->title, $testimonial->topic])->filter()->first() : $testimonial->title }}</p>
+                                            <p class="mt-1 text-sm text-nexa-ink/65">{{ $testimonial->name ? collect([$testimonial->title, $testimonial->topic])->filter()->first() : $testimonial->title }}</p>
                                         @endif
                                     </figcaption>
-                                </figure>
+                                    </figure>
+                                </div>
                             @endforeach
                         </div>
                     </div>
@@ -337,7 +339,7 @@
                     <div class="lg:col-span-7">
                         <x-section-label text="Products" />
                         <h2 class="section-title mt-6 text-nexa-ink">Products we stock.</h2>
-                        <p class="mt-5 max-w-lg text-nexa-ink/60 leading-relaxed">
+                        <p class="mt-5 max-w-lg text-nexa-ink/65 leading-relaxed">
                             {{ $catalogue->count() }} products across {{ $catalogueCategories->count() }} categories. Add what you need to a quote and send it in one go.
                         </p>
                     </div>
@@ -358,7 +360,7 @@
 
                 <!-- Browse by category -->
                 <div class="mt-14 border-t border-nexa-line pt-8 flex flex-col lg:flex-row lg:items-center gap-5 lg:gap-10">
-                    <p class="shrink-0 text-sm font-medium text-nexa-ink/55">Browse by category</p>
+                    <p class="shrink-0 text-sm font-medium text-nexa-ink/65">Browse by category</p>
                     <div class="flex flex-wrap gap-2">
                         @foreach ($catalogueCategories as $category => $count)
                             <a
@@ -376,7 +378,7 @@
     <x-sales-cta />
 
     <!-- Regions -->
-    <section id="regions" class="py-24" x-data="{ active: 'cd', revealed: false }">
+    <section id="regions" class="cv-auto py-24" x-data="{ active: 'cd', revealed: false }">
         <div class="site-container grid lg:grid-cols-2 gap-16 items-center">
             <div data-reveal x-data="{ shown: false }" x-intersect.once="shown = true" :class="{ 'is-revealed': shown }">
                 <x-section-label text="Regions" />
@@ -388,6 +390,7 @@
                 </p>
 
                 <table class="mt-10 w-full border-t border-nexa-ink/15">
+                    <caption class="sr-only">Countries we supply, office city and presence</caption>
                     @foreach ($regions as $region)
                         <tr
                             class="group border-b border-nexa-ink/10 cursor-pointer hover:bg-nexa-green/5 transition-colors duration-300"
@@ -395,11 +398,11 @@
                             @mouseenter.debounce.150ms="active = '{{ $region->code }}'"
                             :class="{ 'bg-nexa-green/5': active === '{{ $region->code }}' }"
                         >
-                            <td class="py-5 font-display font-medium text-base sm:text-lg text-nexa-ink">
+                            <th scope="row" class="py-5 text-left font-display font-medium text-base sm:text-lg text-nexa-ink">
                                 <a href="{{ route('regions.show', $region->slug) }}" class="group-hover:text-nexa-green transition-colors">{{ $region->name }}</a>
-                            </td>
-                            <td class="py-5 font-mono text-xs uppercase tracking-wide text-nexa-ink/45">{{ $region->city }}</td>
-                            <td class="py-5 text-sm text-nexa-ink/55 text-right">{{ $region->presence }} <span class="ml-2 inline-block text-nexa-ink/35 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span></td>
+                            </th>
+                            <td class="py-5 font-mono text-xs uppercase tracking-wide text-nexa-ink/65">{{ $region->city }}</td>
+                            <td class="py-5 text-sm text-nexa-ink/65 text-right">{{ $region->presence }} <span class="ml-2 inline-block text-nexa-ink/65 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span></td>
                         </tr>
                     @endforeach
                 </table>
@@ -410,7 +413,7 @@
                     <div class="relative w-full max-w-[560px] mx-auto">
                         @include('partials.africa-map')
                     </div>
-                    <p class="mt-2 font-mono text-[11px] uppercase tracking-widest text-nexa-ink/35 text-center">
+                    <p class="mt-2 font-mono text-[11px] uppercase tracking-widest text-nexa-ink/65 text-center">
                         Hover or click a country to highlight it
                     </p>
                 </div>
@@ -419,13 +422,13 @@
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="py-24 bg-nexa-bone" x-data="{ open: 0 }">
+    <section id="faq" class="cv-auto py-24 bg-nexa-bone" x-data="{ open: 0 }">
         <div class="site-container">
             <div class="grid lg:grid-cols-12 gap-10 lg:gap-16">
                 <div class="lg:col-span-4" data-reveal x-data="{ shown: false }" x-intersect.once="shown = true" :class="{ 'is-revealed': shown }">
                     <x-section-label text="FAQ" />
                     <h2 class="section-title mt-6 text-nexa-ink">Common questions.</h2>
-                    <p class="mt-5 text-nexa-ink/60 leading-relaxed max-w-sm">
+                    <p class="mt-5 text-nexa-ink/65 leading-relaxed max-w-sm">
                         Can&rsquo;t find what you&rsquo;re looking for?
                         <a href="{{ route('contact') }}" class="text-nexa-ink underline decoration-nexa-ink/30 underline-offset-4 hover:text-nexa-green hover:decoration-nexa-green transition-colors">Get in touch</a>
                         and our sales team will help directly.
@@ -446,7 +449,7 @@
                                 <span class="shrink-0 text-nexa-green text-xl font-mono" x-text="open === {{ $i }} ? '−' : '+'"></span>
                             </button>
                             <div x-show="open === {{ $i }}" x-collapse.duration.400ms x-cloak>
-                                <div class="pb-6 text-nexa-ink/60 leading-relaxed max-w-2xl">
+                                <div class="pb-6 text-nexa-ink/65 leading-relaxed max-w-2xl">
                                     {!! $answer !!}
                                 </div>
                             </div>
@@ -465,7 +468,7 @@
                     <div class="lg:col-span-7">
                         <x-section-label text="Articles" />
                         <h2 class="section-title mt-6 text-nexa-ink">Latest articles.</h2>
-                        <p class="mt-5 max-w-lg text-nexa-ink/60 leading-relaxed">
+                        <p class="mt-5 max-w-lg text-nexa-ink/65 leading-relaxed">
                             Notes from our team on compliance, fuel logistics and site safety.
                         </p>
                     </div>

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class ProductController extends Controller
@@ -16,6 +17,33 @@ class ProductController extends Controller
         $activeCategory = $categories->has($request->query('category')) ? $request->query('category') : 'All';
 
         return view('products.index', compact('products', 'categories', 'activeCategory'));
+    }
+
+    /**
+     * The catalogue as JSON for AI agents and other software (listed in llms.txt and the
+     * ARD manifest). Prices aren't published; every item is quoted on request.
+     */
+    public function json(): JsonResponse
+    {
+        return response()->json([
+            'publisher' => 'Nexa Mining and Engineering Services',
+            'url' => route('products.index'),
+            'quote' => [
+                'url' => route('contact').'#quote-form',
+                'email' => 'info@nexaminingservices.com',
+                'note' => 'Prices are quoted on request. Send product names, SKUs and quantities.',
+            ],
+            'products' => Product::all()->map(fn (Product $product) => array_filter([
+                'sku' => $product->sku,
+                'name' => $product->name,
+                'category' => $product->category,
+                'summary' => $product->summary,
+                'specs' => $product->specs ?: null,
+                'url' => route('products.show', $product),
+                'image' => $product->imageUrl(),
+            ]))->values(),
+        ], options: JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)
+            ->header('Cache-Control', 'public, max-age=3600');
     }
 
     public function show(string $product)

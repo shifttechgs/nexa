@@ -56,9 +56,9 @@
     <section class="relative overflow-hidden bg-nexa-navy-dark text-white">
         <x-contours class="concept-contours absolute inset-0 h-full w-full text-white/[0.06]" />
         <div class="relative site-container pt-32 sm:pt-40 pb-20 sm:pb-28 lg:min-h-[78svh] lg:flex lg:flex-col lg:justify-center">
-            <p class="text-sm text-white/45 rise-in" style="--i: 0">
+            <p class="text-sm text-white/60 rise-in" style="--i: 0">
                 <span class="text-nexa-copper">404</span>
-                <span class="mx-2 text-white/20">/</span>
+                <span class="mx-2 text-white/60">/</span>
                 <span class="break-all">{{ Str::limit($path, 80) }}</span>
             </p>
 
@@ -73,7 +73,7 @@
             @if ($suggestion)
                 <a href="{{ $suggestion['url'] }}" class="group mt-10 max-w-xl flex items-center justify-between gap-6 border border-white/15 bg-white/[0.04] px-6 py-5 hover:border-white/40 hover:bg-white/[0.07] transition-colors rise-in" style="--i: 3">
                     <span>
-                        <span class="block text-sm text-white/50">Were you looking for this {{ strtolower($suggestion['kind']) }}?</span>
+                        <span class="block text-sm text-white/60">Were you looking for this {{ strtolower($suggestion['kind']) }}?</span>
                         <span class="mt-1 block font-display font-medium text-xl text-white">{{ $suggestion['label'] }}</span>
                     </span>
                     <span class="text-2xl text-nexa-copper transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
@@ -95,7 +95,7 @@
                 <div class="bg-nexa-paper p-7 flex flex-col">
                     <a href="{{ route('products.index') }}" class="group">
                         <h3 class="font-display font-medium text-xl text-nexa-ink group-hover:text-nexa-green transition-colors">Products</h3>
-                        <p class="mt-2 text-sm text-nexa-ink/60">{{ $products->count() }} products in {{ $categories->count() }} categories.</p>
+                        <p class="mt-2 text-sm text-nexa-ink/65">{{ $products->count() }} products in {{ $categories->count() }} categories.</p>
                     </a>
                     <ul class="mt-6 space-y-2.5 text-sm">
                         @foreach ($categories->keys() as $category)
@@ -107,7 +107,7 @@
                 <div class="bg-nexa-paper p-7 flex flex-col">
                     <a href="{{ route('services.index') }}" class="group">
                         <h3 class="font-display font-medium text-xl text-nexa-ink group-hover:text-nexa-green transition-colors">Services</h3>
-                        <p class="mt-2 text-sm text-nexa-ink/60">Supply, logistics, fuel and on-site training.</p>
+                        <p class="mt-2 text-sm text-nexa-ink/65">Supply, logistics, fuel and on-site training.</p>
                     </a>
                     <ul class="mt-6 space-y-2.5 text-sm">
                         @foreach (Service::all() as $service)
@@ -118,13 +118,13 @@
 
                 <div class="bg-nexa-paper p-7 flex flex-col">
                     <h3 class="font-display font-medium text-xl text-nexa-ink">Regions</h3>
-                    <p class="mt-2 text-sm text-nexa-ink/60">Where we supply and where our offices are.</p>
+                    <p class="mt-2 text-sm text-nexa-ink/65">Where we supply and where our offices are.</p>
                     <ul class="mt-6 space-y-2.5 text-sm">
                         @foreach ($regions as $region)
                             <li class="flex items-baseline justify-between gap-3">
                                 <a href="{{ route('regions.show', $region->slug) }}" class="text-nexa-ink/75 hover:text-nexa-green transition-colors">{{ $region->name }}</a>
                                 @if ($region->city)
-                                    <span class="text-xs text-nexa-ink/40">{{ $region->city }}</span>
+                                    <span class="text-xs text-nexa-ink/65">{{ $region->city }}</span>
                                 @endif
                             </li>
                         @endforeach

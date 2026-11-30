@@ -29,6 +29,22 @@ class Media
         return $size ? sprintf('width="%d" height="%d"', $size[0], $size[1]) : '';
     }
 
+    /**
+     * srcset="…" sizes="…" for an <img>, when a 640px copy ("name-640.webp") sits beside the
+     * full photo, so phones and narrow columns don't download the large original.
+     */
+    public static function srcset(string $path, string $sizes = '(min-width: 1024px) 40vw, 100vw'): string
+    {
+        $served = static::served($path);
+        $small = preg_replace('/\.webp$/', '-640.webp', $served);
+        if ($small === $served || ! is_file(public_path('images/'.$small))) {
+            return '';
+        }
+        $width = @getimagesize(public_path('images/'.$served))[0] ?? null;
+
+        return $width ? sprintf('srcset="%s 640w, %s %dw" sizes="%s"', asset('images/'.$small), asset('images/'.$served), $width, e($sizes)) : '';
+    }
+
     /** The file actually served for a path: its WebP copy if one exists. */
     protected static function served(string $path): string
     {

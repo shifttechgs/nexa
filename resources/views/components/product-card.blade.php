@@ -21,13 +21,13 @@
                 {{ $product->name }}
             </a>
         </h3>
-        <p class="mt-2 text-sm text-nexa-ink/60 leading-relaxed line-clamp-2">{{ $product->summary }}</p>
+        <p class="mt-2 text-sm text-nexa-ink/65 leading-relaxed line-clamp-2">{{ $product->summary }}</p>
 
         @if ($product->specs)
             <dl class="mt-4 space-y-1 text-[13px]">
                 @foreach ($product->specs as $label => $value)
                     <div class="flex justify-between gap-4">
-                        <dt class="text-nexa-ink/50">{{ $label }}</dt>
+                        <dt class="text-nexa-ink/65">{{ $label }}</dt>
                         <dd class="text-right text-nexa-ink">{{ $value }}</dd>
                     </div>
                 @endforeach
@@ -35,7 +35,7 @@
         @endif
 
         <div class="mt-auto pt-5 flex items-center justify-between gap-3">
-            <span class="text-xs text-nexa-ink/40">{{ $product->sku }}</span>
+            <span class="text-xs text-nexa-ink/65">{{ $product->sku }}</span>
             <x-quote-toggle :product="$product" class="relative z-10" />
         </div>
     </div>

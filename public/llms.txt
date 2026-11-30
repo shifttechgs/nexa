@@ -1,0 +1,35 @@
+# Nexa Mining and Engineering Services
+
+> Supplier of explosives, mining chemicals, crushing equipment, safety gear, plant and conveyor spares, bulk fuel and on-site training to mines in the DRC, Zambia, Zimbabwe and South Africa. Head office in Lubumbashi (DRC), with offices in Johannesburg and Harare. Part of Nexa Holding Group; OHADA compliant.
+
+Prices are not published. Every order is quoted on request: send product names or SKUs, quantities and the delivery site through the quote form or to info@nexaminingservices.com.
+
+## Products
+
+- [Product catalogue](https://nexaminingservices.com/products): 27 products in six categories: Explosives, Mining Chemicals, Crushing Equipment, Mining Safety Gear, Plant & Equipment Spares, Conveyor Mechanical Spares
+- [Product catalogue as JSON](https://nexaminingservices.com/products.json): every product with SKU, category, summary, key specs and page URL
+
+## Services
+
+- [Mining & Industrial Supply](https://nexaminingservices.com/services#mining-industrial-supply): consumables, chemicals, equipment, safety gear and spares for gold, copper, cobalt, PGM, diamond, chrome, lithium and tantalite mines
+- [Mining Operations Consulting](https://nexaminingservices.com/services#mining-operations-consulting): drilling and blasting, ground support, loading and hauling, mine dewatering
+- [Equipment & Logistics](https://nexaminingservices.com/services#equipment-logistics): rental and sale of mining machinery, with maintenance and spare parts
+- [Fuel & Energy](https://nexaminingservices.com/services#fuel-energy): bulk diesel, petrol, jet fuel and LPG through Nexa Petroleum
+- [Technology & General Supply](https://nexaminingservices.com/services#technology-general-supply): IT and electrical consumables and general trade
+- [Training](https://nexaminingservices.com/services#training): machinery operation, safe operating procedures, HSE, PPE and site induction
+
+## Regions
+
+- [DRC](https://nexaminingservices.com/regions/drc): head office, Lubumbashi
+- [Zambia](https://nexaminingservices.com/regions/zambia): deliveries
+- [Zimbabwe](https://nexaminingservices.com/regions/zimbabwe): office, Harare
+- [South Africa](https://nexaminingservices.com/regions/south-africa): office, Johannesburg
+
+## Contact
+
+- [Request a quote](https://nexaminingservices.com/contact): quote form, email info@nexaminingservices.com, WhatsApp +27 83 791 5713
+
+## Optional
+
+- [Articles](https://nexaminingservices.com/insights): OHADA compliance, bulk fuel delivery, site safety training
+- [Sitemap](https://nexaminingservices.com/sitemap.xml)
