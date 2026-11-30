@@ -87,7 +87,6 @@
             <div class="col-span-2 lg:col-span-3">
                 <p class="{{ $footerHeading }}">Get in touch</p>
                 <ul class="space-y-2.5 text-sm">
-                    <li><a href="mailto:sales@nexaminingservices.com" class="{{ $footerLink }}">sales@nexaminingservices.com</a></li>
                     <li><a href="mailto:info@nexaminingservices.com" class="{{ $footerLink }}">info@nexaminingservices.com</a></li>
                     @if ($footerWhatsapp)
                         <li>
