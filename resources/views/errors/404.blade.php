@@ -53,9 +53,16 @@
         <meta name="robots" content="noindex, follow">
     </x-slot:head>
 
-    <section class="relative overflow-hidden bg-nexa-navy-dark text-white">
+    <section
+        class="relative overflow-hidden bg-nexa-navy-dark text-white"
+        x-data
+        @mousemove="$refs.mark.style.setProperty('--px', ($event.clientX / innerWidth - 0.5).toFixed(3)); $refs.mark.style.setProperty('--py', ($event.clientY / innerHeight - 0.5).toFixed(3))"
+    >
         <x-contours class="concept-contours absolute inset-0 h-full w-full text-white/[0.06]" />
-        <div class="relative site-container pt-32 sm:pt-40 pb-20 sm:pb-28 lg:min-h-[78svh] lg:flex lg:flex-col lg:justify-center">
+        <div class="pointer-events-none absolute -right-[0.04em] -bottom-[0.1em] text-[clamp(12rem,30vw,36rem)] max-lg:text-[58vw] max-lg:-bottom-[0.08em]" aria-hidden="true">
+            <p x-ref="mark" class="nf-mark">@foreach (['4', '0', '4'] as $i => $digit)<span @class(['nf-digit', 'nf-digit--zero' => $digit === '0']) style="--i: {{ $i }}">{{ $digit }}</span>@endforeach</p>
+        </div>
+        <div class="relative site-container pt-32 sm:pt-40 pb-[44vw] lg:pb-28 lg:min-h-[78svh] lg:flex lg:flex-col lg:justify-center">
             <p class="text-sm text-white/60 rise-in" style="--i: 0">
                 <span class="text-nexa-copper">404</span>
                 <span class="mx-2 text-white/60">/</span>
@@ -71,7 +78,7 @@
             </p>
 
             @if ($suggestion)
-                <a href="{{ $suggestion['url'] }}" class="group mt-10 max-w-xl flex items-center justify-between gap-6 border border-white/15 bg-white/[0.04] px-6 py-5 hover:border-white/40 hover:bg-white/[0.07] transition-colors rise-in" style="--i: 3">
+                <a href="{{ $suggestion['url'] }}" class="group mt-10 max-w-xl flex items-center justify-between gap-6 border border-white/15 bg-nexa-navy-dark/70 backdrop-blur-sm px-6 py-5 hover:border-white/40 hover:bg-white/[0.07] transition-colors rise-in" style="--i: 3">
                     <span>
                         <span class="block text-sm text-white/60">Were you looking for this {{ strtolower($suggestion['kind']) }}?</span>
                         <span class="mt-1 block font-display font-medium text-xl text-white">{{ $suggestion['label'] }}</span>
