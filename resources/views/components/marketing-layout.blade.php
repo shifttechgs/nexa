@@ -101,7 +101,7 @@
                         >
                             <x-nav-dropdown label="Services" :active="request()->routeIs('services.*')">
                                 @foreach (\App\Models\Service::all() as $navService)
-                                    <a href="{{ route('services.index') }}#{{ $navService->slug }}" class="group block px-5 py-3 border-b border-nexa-line hover:bg-nexa-bone focus-visible:bg-nexa-bone focus-visible:outline-none transition-colors">
+                                    <a href="{{ $navService->url() }}" class="group block px-5 py-3 border-b border-nexa-line hover:bg-nexa-bone focus-visible:bg-nexa-bone focus-visible:outline-none transition-colors">
                                         <span class="font-display font-medium text-[15px] text-nexa-ink group-hover:text-nexa-green transition-colors">{{ $navService->title }}</span>
                                     </a>
                                 @endforeach
@@ -153,7 +153,7 @@
                             <div x-show="expanded" x-collapse x-cloak>
                                 <div class="pl-4 border-l border-nexa-line ml-1 mb-2">
                                     @foreach (\App\Models\Service::all() as $navService)
-                                        <a href="{{ route('services.index') }}#{{ $navService->slug }}" @click="open = false" class="block py-2 text-[15px] text-nexa-ink/65 hover:text-nexa-ink">{{ $navService->title }}</a>
+                                        <a href="{{ $navService->url() }}" @click="open = false" class="block py-2 text-[15px] text-nexa-ink/65 hover:text-nexa-ink">{{ $navService->title }}</a>
                                     @endforeach
                                     <a href="{{ route('services.index') }}" @click="open = false" class="block py-2 text-[15px] text-nexa-ink/65 hover:text-nexa-ink">All services</a>
                                 </div>

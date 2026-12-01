@@ -18,7 +18,7 @@
         ->merge(Product::all()->map(fn ($p) => ['slug' => $p->slug, 'label' => $p->name, 'kind' => 'Product', 'url' => route('products.show', $p)]))
         ->merge(Region::all()->map(fn ($r) => ['slug' => $r->slug, 'label' => $r->name, 'kind' => 'Region', 'url' => route('regions.show', $r->slug)]))
         ->merge(Post::all()->map(fn ($p) => ['slug' => $p->slug, 'label' => $p->title, 'kind' => 'Article', 'url' => route('posts.show', $p)]))
-        ->merge(Service::all()->map(fn ($s) => ['slug' => $s->slug, 'label' => $s->title, 'kind' => 'Service', 'url' => route('services.index').'#'.$s->slug]));
+        ->merge(Service::all()->map(fn ($s) => ['slug' => $s->slug, 'label' => $s->title, 'kind' => 'Service', 'url' => $s->url()]));
 
     $wanted = Str::slug(Str::afterLast(trim($path, '/'), '/'));
     $suggestion = null;
@@ -118,7 +118,7 @@
                     </a>
                     <ul class="mt-6 space-y-2.5 text-sm">
                         @foreach (Service::all() as $service)
-                            <li><a href="{{ route('services.index') }}#{{ $service->slug }}" class="text-nexa-ink/75 hover:text-nexa-green transition-colors">{{ $service->title }}</a></li>
+                            <li><a href="{{ $service->url() }}" class="text-nexa-ink/75 hover:text-nexa-green transition-colors">{{ $service->title }}</a></li>
                         @endforeach
                     </ul>
                 </div>

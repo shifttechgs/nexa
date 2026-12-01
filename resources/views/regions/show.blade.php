@@ -67,7 +67,7 @@
                 @foreach ($services as $service)
                     <li class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 sm:gap-8 border-b border-nexa-line py-5">
                         <div>
-                            <a href="{{ route('services.index') }}#{{ $service->slug }}" class="font-display font-medium text-lg text-nexa-ink hover:text-nexa-green transition-colors">{{ $service->title }}</a>
+                            <a href="{{ $service->url() }}" class="font-display font-medium text-lg text-nexa-ink hover:text-nexa-green transition-colors">{{ $service->title }}</a>
                             <p class="mt-1 text-sm text-nexa-ink/65">{{ implode(', ', $service->includes) }}</p>
                         </div>
                         <a href="{{ route('contact', ['service' => $service->title]) }}" class="shrink-0 text-sm font-semibold text-nexa-ink border-b border-nexa-ink/30 hover:border-nexa-ink pb-0.5 transition self-start sm:self-auto">Ask about this</a>
