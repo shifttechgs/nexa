@@ -193,7 +193,6 @@
 
         <x-quote-bar />
 
-        {{-- Floating WhatsApp button — hidden for now --}}
-        {{-- <x-whatsapp-button /> --}}
+        <x-whatsapp-button />
     </body>
 </html>

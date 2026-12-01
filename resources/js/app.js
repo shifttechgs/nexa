@@ -31,6 +31,8 @@ const readQuote = () => {
 
 Alpine.store('quote', {
     items: readQuote(),
+    // Set by <x-quote-bar /> so the floating WhatsApp button can move out of its way.
+    barVisible: false,
 
     get count() {
         return this.items.length;
