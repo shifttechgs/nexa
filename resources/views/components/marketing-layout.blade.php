@@ -16,10 +16,13 @@
         preserveWords: true,
     );
     $canonical = url()->current();
-    // Social cards use the JPG: every link-preview crawler (WhatsApp, LinkedIn) can read it.
-    $shareImage = asset('images/'.$image);
-    // og-default.jpg is cut to 1200x630, the size link previews expect, so it is never cropped.
+    // Social cards use a JPG every link-preview crawler (WhatsApp, LinkedIn) can read. og-default.jpg
+    // is already 1200x630; a page photo uses its card from `php artisan og:cards` when there is one.
     $isDefaultShareImage = $image === 'og-default.jpg';
+    [$shareImagePath, $shareImageWidth, $shareImageHeight] = $isDefaultShareImage
+        ? [$image, 1200, 630]
+        : \App\Support\Media::shareImage($image);
+    $shareImage = asset('images/'.$shareImagePath);
     $shareImageAlt = $isDefaultShareImage ? 'Nexa Mining: mining supply for the DRC and Southern Africa. Request a quote at nexaminingservices.com' : ($title ?? $pageTitle);
 @endphp
 
@@ -40,18 +43,19 @@
         <!-- Social cards (WhatsApp, LinkedIn, Facebook, X) -->
         <meta property="og:site_name" content="{{ config('app.name') }}">
         <meta property="og:type" content="{{ $type }}">
-        <meta property="og:title" content="{{ $title ?? $pageTitle }}">
+        <meta property="og:title" content="{{ $pageTitle }}">
         <meta property="og:description" content="{{ $pageDescription }}">
         <meta property="og:url" content="{{ $canonical }}">
         <meta property="og:image" content="{{ $shareImage }}">
-        @if ($isDefaultShareImage)
-            <meta property="og:image:width" content="1200">
-            <meta property="og:image:height" content="630">
+        <meta property="og:image:type" content="image/jpeg">
+        @if ($shareImageWidth)
+            <meta property="og:image:width" content="{{ $shareImageWidth }}">
+            <meta property="og:image:height" content="{{ $shareImageHeight }}">
         @endif
         <meta property="og:image:alt" content="{{ $shareImageAlt }}">
         <meta property="og:locale" content="en_GB">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content="{{ $title ?? $pageTitle }}">
+        <meta name="twitter:title" content="{{ $pageTitle }}">
         <meta name="twitter:description" content="{{ $pageDescription }}">
         <meta name="twitter:image" content="{{ $shareImage }}">
         <meta name="twitter:image:alt" content="{{ $shareImageAlt }}">

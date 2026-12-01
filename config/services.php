@@ -43,9 +43,10 @@ return [
     ],
 
     // Nexa's contact number, used for WhatsApp links and as the phone number in structured data.
-    // Digits only, with country code: 27718705016 is +27 71 870 5016.
+    // Digits only, with country code: 27718705016 is +27 71 870 5016. Set here rather than in .env:
+    // it is public and the same everywhere, and deploys never update the server's .env.
     'whatsapp' => [
-        'number' => env('WHATSAPP_NUMBER', '27718705016'),
+        'number' => '27718705016',
     ],
 
     // Footer social links; leave blank to hide the icon

@@ -45,6 +45,34 @@ class Media
         return $width ? sprintf('srcset="%s 640w, %s %dw" sizes="%s"', asset('images/'.$small), asset('images/'.$served), $width, e($sizes)) : '';
     }
 
+    /** Link previews (WhatsApp, LinkedIn, Facebook, X) show a 1.91:1 card; 1200x630 is the size they all expect. */
+    public const CARD_WIDTH = 1200;
+
+    public const CARD_HEIGHT = 630;
+
+    /** Where the share card for a public/images path lives, relative to public/images. */
+    public static function cardPath(string $path): string
+    {
+        return 'og/'.preg_replace('/\.\w+$/', '.jpg', $path);
+    }
+
+    /**
+     * The image a link preview should use for a page photo, as [path relative to public/images,
+     * width, height]: its 1200x630 card if `php artisan og:cards` has made one, otherwise the
+     * photo itself with its real size, so crawlers can lay the card out on the first share.
+     */
+    public static function shareImage(string $path): array
+    {
+        $card = static::cardPath($path);
+        if (is_file(public_path('images/'.$card))) {
+            return [$card, static::CARD_WIDTH, static::CARD_HEIGHT];
+        }
+
+        $size = @getimagesize(public_path('images/'.$path)) ?: [null, null];
+
+        return [$path, $size[0], $size[1]];
+    }
+
     /** The file actually served for a path: its WebP copy if one exists. */
     protected static function served(string $path): string
     {
