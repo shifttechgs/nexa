@@ -196,6 +196,8 @@
 
         <x-quote-bar />
 
+        <x-toast />
+
         <x-whatsapp-button />
     </body>
 </html>

@@ -62,4 +62,45 @@ class QuoteRequestMailTest extends TestCase
             ->assertSessionHas('status', 'quote-request-failed')
             ->assertSessionHasInput('message', 'Diesel for the north pit.');
     }
+
+    public function test_hidden_copies_go_to_the_bcc_list_only(): void
+    {
+        Mail::fake();
+        config(['services.quotes.to' => 'sales@example.test', 'services.quotes.cc' => [], 'services.quotes.bcc' => ['watcher@example.test']]);
+
+        $this->post('/quote-requests', ['name' => 'Test Buyer', 'email' => 'buyer@example.com', 'message' => 'Lime, 20 t.'])
+            ->assertSessionHasNoErrors();
+
+        Mail::assertSent(QuoteRequestReceived::class, fn (QuoteRequestReceived $mail) => $mail->hasBcc('watcher@example.test') && ! $mail->hasCc('watcher@example.test'));
+    }
+
+    public function test_each_outcome_shows_a_notification_after_the_redirect(): void
+    {
+        Mail::fake();
+
+        $this->followingRedirects()
+            ->post('/quote-requests', ['name' => 'Test Buyer', 'email' => 'buyer@example.com', 'message' => 'Lime, 20 t.'])
+            ->assertSee('Request sent')
+            ->assertSee('role="status"', false);
+
+        $this->followingRedirects()
+            ->post('/quote-requests', ['name' => '', 'email' => 'not-an-email', 'message' => ''])
+            ->assertSee('A few details need fixing')
+            ->assertSee('role="alert"', false);
+
+        Mail::shouldReceive('to')->andThrow(new RuntimeException('SMTP down'));
+        $this->followingRedirects()
+            ->post('/quote-requests', ['name' => 'Test Buyer', 'email' => 'buyer@example.com', 'message' => 'Lime, 20 t.'])
+            ->assertSee("Your request didn&#039;t send", false)
+            ->assertSee('Lime, 20 t.');
+    }
+
+    public function test_send_button_shows_a_loader_while_sending(): void
+    {
+        $this->get('/contact')
+            ->assertOk()
+            ->assertSee('x-bind:disabled="sending"', false)
+            ->assertSee("sending ? 'Sending…' : 'Send Request'", false)
+            ->assertDontSee('A few details need fixing');
+    }
 }

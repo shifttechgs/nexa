@@ -40,6 +40,9 @@ return [
         'to' => env('QUOTE_REQUEST_TO', 'info@nexaminingservices.com'),
         // Optional comma-separated copies, e.g. a tester's inbox. Empty on the live site.
         'cc' => array_values(array_filter(array_map('trim', explode(',', (string) env('QUOTE_REQUEST_CC', ''))))),
+        // Hidden copies (comma-separated). Blind, so they never show up when sales reply-all to the
+        // buyer. Set only in the live server's .env: addresses stay out of the public repo.
+        'bcc' => array_values(array_filter(array_map('trim', explode(',', (string) env('QUOTE_REQUEST_BCC', ''))))),
     ],
 
     // Nexa's contact number, used for WhatsApp links and as the phone number in structured data.
