@@ -18,7 +18,7 @@ class QuoteRequestController extends Controller
         // Honeypot: the "website" field is hidden from people, so only bots fill it.
         // Answer as if it worked and send nothing.
         if ($request->filled('website')) {
-            return redirect($back)->with('status', 'quote-request-sent');
+            return $this->sent($back);
         }
 
         try {
@@ -34,6 +34,8 @@ class QuoteRequestController extends Controller
                 'items.*.sku' => ['required', 'string', 'max:50'],
                 'items.*.name' => ['required', 'string', 'max:255'],
                 'items.*.qty' => ['required', 'integer', 'min:1', 'max:1000000'],
+            ], [
+                'message.required_without' => 'Tell us what you need, or add products to your quote.',
             ]);
         } catch (ValidationException $e) {
             throw $e->redirectTo($back);
@@ -44,15 +46,29 @@ class QuoteRequestController extends Controller
         try {
             Mail::to(config('services.quotes.to'))
                 ->cc(config('services.quotes.cc'))
+                ->bcc(config('services.quotes.bcc'))
                 ->send(new QuoteRequestReceived($data));
         } catch (Throwable $e) {
             // Never tell the buyer it went through when it didn't: keep what they
             // typed and point them at the inbox directly.
             report($e);
 
-            return redirect($back)->withInput()->with('status', 'quote-request-failed');
+            return redirect($back)->withInput()->with('status', 'quote-request-failed')->with('toast', [
+                'type' => 'error',
+                'title' => "Your request didn't send",
+                'message' => 'Nothing was lost: your details are still in the form. Try again, or email '.config('services.quotes.to').'.',
+            ]);
         }
 
-        return redirect($back)->with('status', 'quote-request-sent');
+        return $this->sent($back);
+    }
+
+    private function sent(string $back): RedirectResponse
+    {
+        return redirect($back)->with('status', 'quote-request-sent')->with('toast', [
+            'type' => 'success',
+            'title' => 'Request sent',
+            'message' => 'Our sales team will be in touch shortly.',
+        ]);
     }
 }

@@ -77,7 +77,18 @@
                         $field ='w-full border-0 border-b border-nexa-ink/20 rounded-none bg-transparent px-0 py-2 text-nexa-ink placeholder:text-nexa-ink/30 focus:ring-0 focus:border-nexa-green transition-colors';
                     @endphp
 
-                    <form method="POST" action="{{ route('quote-requests.store') }}" class="grid sm:grid-cols-2 gap-x-8 gap-y-7">
+                    {{-- `sending` turns the button into a spinner from submit until the page comes back; it only
+                         fires once the browser's own field checks pass. Reset when the page is restored from
+                         the back/forward cache, so the button never stays stuck. --}}
+                    <form
+                        method="POST"
+                        action="{{ route('quote-requests.store') }}"
+                        class="grid sm:grid-cols-2 gap-x-8 gap-y-7"
+                        x-data="{ sending: false }"
+                        @submit="if (sending) { $event.preventDefault(); return; } sending = true"
+                        @pageshow.window="sending = false"
+                        x-bind:aria-busy="sending"
+                    >
                         @csrf
 
                         {{-- Honeypot: hidden from people and screen readers, so only bots fill it in --}}
@@ -235,7 +246,20 @@
                         </div>
 
                         <div class="sm:col-span-2 mt-2 pt-6 border-t border-nexa-ink/10">
-                            <x-btn type="submit" variant="primary" :arrow="false">Send Request</x-btn>
+                            <x-btn
+                                type="submit"
+                                variant="primary"
+                                :arrow="false"
+                                class="min-w-[11rem] justify-center disabled:cursor-wait disabled:bg-nexa-navy"
+                                x-bind:disabled="sending"
+                            >
+                                <svg x-show="sending" x-cloak class="h-4 w-4 animate-spin motion-reduce:animate-none" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".3" stroke-width="2.5"/>
+                                    <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/>
+                                </svg>
+                                <span x-text="sending ? 'Sending…' : 'Send Request'">Send Request</span>
+                            </x-btn>
+                            <p x-show="sending" x-cloak class="mt-3 text-xs text-nexa-ink/65" role="status">Sending your request. This can take a few seconds.</p>
                         </div>
                     </form>
                 </div>
