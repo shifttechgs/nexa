@@ -19,7 +19,7 @@
             data-reveal x-data="{ shown: false }" x-intersect.once="shown = true" :class="{ 'is-revealed': shown }"
         >
             <div class="col-span-2 lg:col-span-3">
-                <x-application-logo :transparent="true" class="h-14 w-auto" />
+                <x-application-logo tone="dark" class="h-16 w-auto" />
                 <p class="mt-6 text-sm leading-relaxed max-w-sm text-white/55">
                     Nexa supplies mining, industrial and technical consumables to mines in the DRC, Zambia,
                     Zimbabwe and South Africa, and supports them on site.

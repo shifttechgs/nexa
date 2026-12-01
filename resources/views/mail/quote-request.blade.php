@@ -64,7 +64,7 @@
                             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                                 <tr>
                                     <td valign="middle">
-                                        <img src="{{ asset('images/nexa-logo-email.png') }}" width="120" height="49" alt="Nexa Mining and Engineering Services" style="display:block;border:0;width:120px;height:auto;">
+                                        <img src="{{ asset('images/nexa-logo-email.png') }}" width="120" height="62" alt="Nexa Mining and Engineering Services" style="display:block;border:0;width:120px;height:auto;">
                                     </td>
                                     <td valign="middle" align="right" style="font-family:{{ $font }};font-size:12px;line-height:18px;color:{{ $faint }};">
                                         {{ $receivedAt->format('j M Y') }}<br>{{ $receivedAt->format('H:i') }} CAT

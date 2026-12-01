@@ -93,10 +93,9 @@
                     <div class="flex items-center justify-between h-[72px] lg:h-[88px]">
                         <a
                             href="{{ route('home') }}"
-                            class="shrink-0 flex items-center gap-3 transition duration-300"
-                            :class="scrolled ? '' : 'logo-glow'"
+                            class="shrink-0 flex items-center gap-3"
                         >
-                            <x-application-logo :transparent="true" class="h-12 lg:h-14 w-auto" />
+                            <x-application-logo tone="header" :priority="true" class="h-12 lg:h-16 w-auto" />
                         </a>
 
                         <nav

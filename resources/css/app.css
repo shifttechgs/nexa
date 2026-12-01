@@ -581,16 +581,6 @@ header.bg-transparent .nav-link--active {
 }
 
 /* ---------------------------------------------------------------------------
-   Header logo over the hero — a tight edge halo plus a wide soft glow lifts
-   the navy parts of the logo off the dark photo without a visible box.
---------------------------------------------------------------------------- */
-.logo-glow {
-    filter:
-        drop-shadow(0 0 1px rgba(255, 255, 255, 0.55))
-        drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
-}
-
-/* ---------------------------------------------------------------------------
    Footer wordmark watermark
 --------------------------------------------------------------------------- */
 /* Registered so the cursor spotlight can fade in and out. */
