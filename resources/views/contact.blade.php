@@ -1,3 +1,8 @@
+@php
+    $whatsapp = preg_replace('/\D/', '', config('services.whatsapp.number') ?? '');
+    $whatsappDisplay = '+'.preg_replace('/^(\d{2})(\d{2})(\d{3})(\d+)$/', '$1 $2 $3 $4', $whatsapp);
+@endphp
+
 <x-marketing-layout
     :title="'Contact'"
     :description="'Request a quote from Nexa Mining and Engineering Services, or contact our sales team in Lubumbashi, Johannesburg and Harare.'"
@@ -39,7 +44,7 @@
                         </div>
                         <div class="flex items-center justify-between gap-6 py-4">
                             <dt class="font-mono text-[11px] uppercase tracking-widest text-white/60 shrink-0">WhatsApp</dt>
-                            <dd class="text-right"><a href="https://wa.me/27837915713" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:text-nexa-green transition">+27 83 791 5713</a></dd>
+                            <dd class="text-right"><a href="https://wa.me/{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-white hover:text-nexa-green transition">{{ $whatsappDisplay }}</a></dd>
                         </div>
                         <div class="flex items-center justify-between gap-6 py-4">
                             <dt class="font-mono text-[11px] uppercase tracking-widest text-white/60 shrink-0">Head Office</dt>

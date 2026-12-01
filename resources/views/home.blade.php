@@ -175,7 +175,7 @@
             <div class="svc-stack" style="--svc-count: {{ $services->count() }}">
                 @foreach ($services as $i => $service)
                     <a
-                        href="{{ route('services.index') }}#{{ $service->slug }}"
+                        href="{{ $service->url() }}"
                         class="svc-row group grid grid-cols-1 lg:grid-cols-[2rem_minmax(0,5fr)_minmax(0,7fr)_2.5rem] gap-6 lg:gap-10 py-10 lg:py-14 border-t border-nexa-line first:border-t-0 bg-nexa-paper"
                         style="--i: {{ $i }}"
                     >

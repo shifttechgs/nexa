@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Post;
 use App\Models\Product;
 use App\Models\Region;
+use App\Models\Service;
 use Illuminate\Http\Response;
 
 class SitemapController extends Controller
@@ -19,6 +20,7 @@ class SitemapController extends Controller
             ['loc' => route('contact'), 'priority' => '0.8'],
             ['loc' => route('posts.index'), 'priority' => '0.6'],
         ])
+            ->merge(Service::all()->map(fn (Service $service) => ['loc' => $service->url(), 'priority' => '0.8']))
             ->merge(Region::all()->map(fn (Region $region) => ['loc' => route('regions.show', $region->slug), 'priority' => '0.8']))
             ->merge(Product::all()->map(fn (Product $product) => ['loc' => route('products.show', $product), 'priority' => '0.7']))
             ->merge(Post::all()->map(fn (Post $post) => [

@@ -9,6 +9,8 @@
 
 @php
     $dark = $tone !== 'light';
+    $whatsapp = preg_replace('/\D/', '', config('services.whatsapp.number') ?? '');
+    $whatsappDisplay = '+'.preg_replace('/^(\d{2})(\d{2})(\d{3})(\d+)$/', '$1 $2 $3 $4', $whatsapp);
     $c = $dark
         ? ['bg' => 'bg-nexa-navy', 'heading' => 'text-white', 'copy' => 'text-white/65', 'link' => 'text-white/80 hover:text-white border-white/30 hover:border-white', 'rule' => 'border-white/15 divide-white/15', 'label' => 'text-white/60', 'value' => 'text-white', 'muted' => 'text-white/80', 'button' => 'primary-on-dark']
         : ['bg' => $lightBg, 'heading' => 'text-nexa-ink', 'copy' => 'text-nexa-ink/65', 'link' => 'text-nexa-ink/80 hover:text-nexa-ink border-nexa-ink/30 hover:border-nexa-ink', 'rule' => 'border-nexa-line divide-nexa-line', 'label' => 'text-nexa-ink/65', 'value' => 'text-nexa-ink', 'muted' => 'text-nexa-ink/75', 'button' => 'navy'];
@@ -41,7 +43,7 @@
             </div>
             <div class="py-5">
                 <dt class="{{ $c['label'] }}">WhatsApp</dt>
-                <dd class="mt-1"><a href="https://wa.me/27837915713" target="_blank" rel="noopener noreferrer" class="font-display text-lg hover:text-nexa-green transition-colors {{ $c['value'] }}">+27 83 791 5713</a></dd>
+                <dd class="mt-1"><a href="https://wa.me/{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" class="font-display text-lg hover:text-nexa-green transition-colors {{ $c['value'] }}">{{ $whatsappDisplay }}</a></dd>
             </div>
             <div class="py-5">
                 <dt class="{{ $c['label'] }}">Offices</dt>

@@ -42,8 +42,10 @@ return [
         'cc' => array_values(array_filter(array_map('trim', explode(',', (string) env('QUOTE_REQUEST_CC', ''))))),
     ],
 
+    // Nexa's contact number, used for WhatsApp links and as the phone number in structured data.
+    // Digits only, with country code: 27718705016 is +27 71 870 5016.
     'whatsapp' => [
-        'number' => env('WHATSAPP_NUMBER'),
+        'number' => env('WHATSAPP_NUMBER', '27718705016'),
     ],
 
     // Footer social links; leave blank to hide the icon

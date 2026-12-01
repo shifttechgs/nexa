@@ -76,7 +76,7 @@
                 </div>
 
                 <div class="scroll-rise lg:col-span-6 {{ $i % 2 ? 'lg:order-1' : '' }}">
-                    <h2 class="font-display font-medium text-3xl sm:text-4xl tracking-tight text-nexa-ink">{{ $service->title }}</h2>
+                    <h2 class="font-display font-medium text-3xl sm:text-4xl tracking-tight text-nexa-ink"><a href="{{ $service->url() }}" class="hover:text-nexa-green transition-colors">{{ $service->title }}</a></h2>
                     <p class="mt-5 text-lg text-nexa-ink/70 leading-relaxed max-w-xl">{{ $service->summary }}</p>
 
                     <p class="mt-8 text-sm font-medium text-nexa-ink">What's included</p>
@@ -91,12 +91,9 @@
 
                     <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
                         <x-btn :href="route('contact', ['service' => $service->title])" variant="navy">Ask about {{ $service->title }}</x-btn>
-                        @if ($service->productCategory)
-                            <a
-                                href="{{ $service->productCategory === 'All' ? route('products.index') : route('products.index', ['category' => $service->productCategory]) }}"
-                                class="text-sm font-semibold text-nexa-ink border-b border-nexa-ink/30 hover:border-nexa-ink pb-0.5 transition"
-                            >Browse related products</a>
-                        @endif
+                        <a href="{{ $service->url() }}" class="text-sm font-semibold text-nexa-ink border-b border-nexa-ink/30 hover:border-nexa-ink pb-0.5 transition">
+                            Full details<span class="sr-only"> on {{ $service->title }}</span>
+                        </a>
                     </div>
                 </div>
             </div>
