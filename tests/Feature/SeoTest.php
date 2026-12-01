@@ -41,6 +41,42 @@ class SeoTest extends TestCase
             ->assertSee('393 Diamond Drive', false);
     }
 
+    public function test_shared_links_get_a_full_size_card_for_every_page_type(): void
+    {
+        $pages = [
+            '/' => 'images/og-default.jpg',
+            '/contact' => 'images/og-default.jpg',
+            '/services/fuel-energy' => 'images/og/photos/chemical-drums.jpg',
+            '/products/standard-ppe-kits' => 'images/og/products/standard-ppe-kits.jpg',
+        ];
+
+        foreach ($pages as $url => $image) {
+            $this->assertFileExists(public_path($image));
+            $this->get($url)
+                ->assertOk()
+                ->assertSee('<meta property="og:image" content="'.asset($image).'">', false)
+                ->assertSee('<meta property="og:image:width" content="1200">', false)
+                ->assertSee('<meta property="og:image:height" content="630">', false)
+                ->assertSee('<meta name="twitter:card" content="summary_large_image">', false);
+        }
+
+        $this->get('/contact')->assertSee('<meta property="og:title" content="Contact | Nexa Mining &amp; Engineering">', false);
+    }
+
+    public function test_every_page_photo_has_a_share_card(): void
+    {
+        $photos = \App\Models\Service::all()->map->imagePath()
+            ->merge(\App\Models\Product::all()->map->imagePath())
+            ->merge(\App\Models\Post::all()->map->imagePath())
+            ->unique();
+
+        foreach ($photos as $photo) {
+            $card = public_path('images/'.\App\Support\Media::cardPath($photo));
+            $this->assertFileExists($card, "No share card for {$photo}: run php artisan og:cards");
+            $this->assertSame([1200, 630], array_slice(getimagesize($card), 0, 2));
+        }
+    }
+
     public function test_product_page_publishes_product_and_breadcrumb_schema(): void
     {
         $this->get('/products/surface-bulk-emulsion')
