@@ -16,6 +16,7 @@
         if (form) new IntersectionObserver(([entry]) => atForm = entry.isIntersecting, { threshold: 0.15 }).observe(form);
         $watch('$store.quote.count', (count, previous) => { if (count > previous) dismiss(false); });
     "
+    x-effect="$store.quote.barVisible = $store.quote.count > 0 && !atForm && !dismissed"
     x-show="$store.quote.count > 0 && !atForm && !dismissed"
     x-cloak
     x-transition:enter="transition ease-out duration-300"
