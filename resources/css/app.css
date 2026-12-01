@@ -622,6 +622,21 @@ header.bg-transparent .nav-link--active {
     transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
     transition-delay: calc(90ms * var(--i, 0));
 }
+/* Logo version: each piece is a full-size layer masked to its shape (N mark, e, x, a). The
+   light layers fill the whole box and the mask cuts them out, instead of clipping to text. */
+.footer-logomark {
+    position: relative;
+    user-select: none;
+    overflow: hidden; /* masks the pieces as they rise in */
+}
+.fw-piece {
+    position: absolute;
+    inset: 0;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-mask: var(--piece) center / 100% 100% no-repeat;
+    mask: var(--piece) center / 100% 100% no-repeat;
+}
 /* Ends on `transform: none` — a lingering transform would turn the fixed layers back to scroll. */
 .footer-wordmark-wrap.is-revealed .fw-letter {
     transform: none;

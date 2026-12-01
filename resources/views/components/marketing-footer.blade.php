@@ -107,7 +107,7 @@
     </div>
 
     <!-- Wordmark watermark -->
-    <x-footer-wordmark text="NEXA" />
+    <x-footer-wordmark />
 
     <div class="border-t border-white/10">
         <div class="site-container py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
