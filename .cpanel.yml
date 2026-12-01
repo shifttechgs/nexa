@@ -10,6 +10,10 @@ deployment:
     - /bin/rsync -rlt --exclude=.git --exclude=.github --exclude=.env --exclude=storage --exclude=vendor --exclude=node_modules --exclude=public --exclude=tests --exclude='*.pdf' ./ $APP/
     # Web root. index.php there points at ../nexa, so it is never overwritten.
     - /bin/rsync -rlt --exclude=index.php public/ $WEB/
+    # The server's own index.php is edited by hand. Anything before "<?php" (a blank line, a
+    # BOM) is printed before Laravel's headers, so no cookies, redirects or status codes get
+    # sent and every form fails with "Page Expired". Strip it if it's there.
+    - $PHP -r '$f=getenv("WEB")."/index.php"; $s=file_get_contents($f); $t=ltrim(preg_replace("/^\xEF\xBB\xBF/", "", $s)); if ($t !== $s && strncmp($t, "<?php", 5) === 0) { file_put_contents($f, $t); echo "Cleaned $f\n"; }'
     # Install PHP packages if composer is on the server (skipped quietly otherwise).
     - if command -v composer >/dev/null 2>&1; then cd $APP && composer install --no-dev --optimize-autoloader --no-interaction; fi
     # Cache config, routes, views and events: Laravel then answers far faster. If caching
